@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Support Me</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+  .btn {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+    body {
+      background: linear-gradient(145deg, #e0eafc 0%, #cfdef3 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+      padding: 1.5rem;
+    }
+
+    /* main card container */
+    .download-card {
+      max-width: 550px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.05);
+      padding: 1.8rem 2rem 2.2rem 2rem;
+      transition: transform 0.2s ease;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .download-card:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #1f3b4c, #2b5c6f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.5rem;
+    }
+
+    .subhead {
+      color: #2c5a6e;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px dashed #bdd4e2;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    /* image preview area */
+    .preview-area {
+      background: #eef2f5;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      margin: 1rem 0 1.2rem 0;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    canvas {
+      display: block;
+      margin: 0 auto;
+      border-radius: 1.2rem;
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      height: auto;
+      background: #fff1e0;
+      transition: all 0.2s;
+    }
+
+    /* stylish download button */
+    .btn-download {
+      background: linear-gradient(105deg, #1e6f5c, #289672);
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: white;
+      border-radius: 60px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 280px;
+      margin-top: 0.5rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 18px rgba(30, 111, 92, 0.3);
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-download:hover {
+      background: linear-gradient(105deg, #0e5a4a, #1e7e66);
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(30, 111, 92, 0.4);
+    }
+
+    .btn-download:active {
+      transform: scale(0.97);
+      transition: 0.05s;
+    }
+
+    .btn-download i {
+      font-style: normal;
+      font-size: 1.3rem;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+    }
+
+    /* info note */
+    .info-note {
+      margin-top: 1.8rem;
+      font-size: 0.75rem;
+      color: #3d6b7a;
+      background: #eef3f7;
+      padding: 8px 12px;
+      border-radius: 50px;
+      display: inline-block;
+      backdrop-filter: blur(2px);
+    }
+
+    .info-note span {
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    hr {
+      margin: 1rem 0 0.5rem;
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #bdd4e2, transparent);
+    }
+
+    footer {
+      font-size: 0.7rem;
+      margin-top: 1rem;
+      color: #5f7e8c;
+    }
+
+    @media (max-width: 480px) {
+      .download-card {
+        padding: 1.2rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .btn-download {
+        font-size: 1rem;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="download-card">
+  <h1>✨ support me! ✨</h1>
+  <div class="subhead"> Thank you for supporting my work!</div>
+  <a href="image/RQ.jpeg.jpg" target="_blank">
+    <img src="image/RQ.jpeg.jpg" alt="qr code for support" style="width: 100%; max-width: 400px; border-radius: 1.2rem; box-shadow: 0 8px 20px rgba(0,0,0,0.15); margin-top: 1rem;"><br>
+
+  <button class="btn-download" id="downloadImageBtn">
+    <i>⬇️</i> Download Image (PNG)
+  </button>
+
+  <div class="info-note">
+    <span>download QR code</span> — crisp 400x250 pixel art · click to save
+  </div>
+  <hr />
+  <footer>original illustration · generated with canvas | high-quality download</footer>
+</div>
+
+<script>
+  (function() {
+    // Get canvas element and its 2d context
+    const canvas = document.getElementById('sceneCanvas');
+    if (!canvas) return;
+
+    // set explicit dimensions for crisp drawing (already set in HTML width/height, but double-check)
+    // Ensure canvas dimensions are exactly 400x250 for pixel perfect drawing
+    canvas.width = 400;
+    canvas.height = 250;
+    const ctx = canvas.getContext('2d');
+
+    // --------------------------------------------------------------
+    // DRAW A BEAUTIFUL LANDSCAPE SCENE (sun, mountains, meadow, clouds)
+    // --------------------------------------------------------------
+    function drawBeautifulScene() {
+      if (!ctx) return;
+
+      // 1. Sky gradient (soft sunrise)
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 250);
+      skyGrad.addColorStop(0, '#FFDAB9');    // peach
+      skyGrad.addColorStop(0.5, '#FAD0C4');
+      skyGrad.addColorStop(1, '#B0E0E6');    // powder blue lower sky
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, 400, 250);
+
+      // 2. Sun with glow effect (radial gradient)
+      const sunX = 330, sunY = 55, sunRadius = 24;
+      const sunGrad = ctx.createRadialGradient(sunX - 5, sunY - 5, 5, sunX, sunY, sunRadius);
+      sunGrad.addColorStop(0, '#FFF9C4');
+      sunGrad.addColorStop(0.6, '#FFE57F');
+      sunGrad.addColorStop(1, '#FFB74D');
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
+      ctx.fillStyle = sunGrad;
+      ctx.fill();
+      // sun rays (soft glow)
+      ctx.save();
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = '#FFD966';
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunRadius - 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFED9E';
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Fluffy clouds (semi-transparent white)
+      ctx.fillStyle = 'rgba(255, 255, 245, 0.85)';
+      // cloud 1 (left)
+      ctx.beginPath();
+      ctx.ellipse(70, 50, 28, 22, 0, 0, Math.PI * 2);
+      ctx.ellipse(95, 42, 30, 24, 0, 0, Math.PI * 2);
+      ctx.ellipse(115, 50, 26, 20, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // cloud 2 (right side)
+      ctx.beginPath();
+      ctx.ellipse(230, 70, 32, 24, 0, 0, Math.PI * 2);
+      ctx.ellipse(260, 62, 34, 26, 0, 0, Math.PI * 2);
+      ctx.ellipse(285, 72, 28, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4. Distant mountains (layered)
+      // Left mountain range (bluish grey)
+      ctx.beginPath();
+      ctx.moveTo(0, 180);
+      ctx.lineTo(55, 105);
+      ctx.lineTo(120, 145);
+      ctx.lineTo(165, 110);
+      ctx.lineTo(210, 150);
+      ctx.lineTo(240, 180);
+      ctx.fillStyle = '#6B8E9C';
+      ctx.fill();
+      // Second mountain (right peak)
+      ctx.beginPath();
+      ctx.moveTo(180, 180);
+      ctx.lineTo(250, 80);
+      ctx.lineTo(320, 120);
+      ctx.lineTo(370, 95);
+      ctx.lineTo(400, 120);
+      ctx.lineTo(400, 180);
+      ctx.fillStyle = '#5D7A8A';
+      ctx.fill();
+      // Snow caps (right peak)
+      ctx.beginPath();
+      ctx.moveTo(240, 88);
+      ctx.lineTo(250, 78);
+      ctx.lineTo(260, 86);
+      ctx.fillStyle = '#F0F4F8';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(362, 100);
+      ctx.lineTo(370, 93);
+      ctx.lineTo(378, 102);
+      ctx.fill();
+
+      // 5. Foreground: lush green meadow + rolling hills
+      ctx.beginPath();
+      ctx.moveTo(0, 175);
+      ctx.bezierCurveTo(60, 165, 120, 170, 200, 178);
+      ctx.lineTo(200, 250);
+      ctx.lineTo(0, 250);
+      ctx.fillStyle = '#5F8B5E';
+      ctx.fill();
+      
+      ctx.beginPath();
+      ctx.moveTo(180, 175);
+      ctx.bezierCurveTo(250, 168, 320, 172, 400, 165);
+      ctx.lineTo(400, 250);
+      ctx.lineTo(180, 250);
+      ctx.fillStyle = '#477A45';
+      ctx.fill();
+
+      // 6. Add texture: little grass strokes (darker green)
+      ctx.fillStyle = '#2C5E2E';
+      for (let i = 0; i < 65; i++) {
+        let x = 15 + Math.random() * 370;
+        let y = 190 + Math.random() * 55;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - 2, y - 5);
+        ctx.lineTo(x + 2, y - 4);
+        ctx.fill();
+      }
+
+      // 7. tiny wildflowers (dots)
+      for (let f = 0; f < 30; f++) {
+        ctx.beginPath();
+        ctx.arc(25 + Math.random() * 350, 210 + Math.random() * 35, 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(${40 + Math.random() * 40}, 80%, 65%)`;
+        ctx.fill();
+      }
+
+      // 8. Pathway / stream suggestion (soft curve)
+      ctx.beginPath();
+      ctx.moveTo(80, 245);
+      ctx.quadraticCurveTo(130, 220, 200, 240);
+      ctx.quadraticCurveTo(260, 230, 340, 248);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#C5D8C1';
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+
+      // 9. Add hand-lettered inspirational text on meadow
+      ctx.font = 'bold 16px "Segoe UI", "Poppins", system-ui';
+      ctx.fillStyle = '#FFF7E8';
+      ctx.shadowBlur = 3;
+      ctx.shadowColor = 'rgba(0,0,0,0.3)';
+      ctx.fillText("✧ serene peaks ✧", 38, 235);
+      ctx.font = 'italic 11px "Segoe UI", monospace';
+      ctx.fillStyle = '#F9F3D9';
+      ctx.fillText("download this artwork", 268, 220);
+      ctx.shadowBlur = 0;
+      
+      // 10. Little birds in distance (V shapes)
+      ctx.beginPath();
+      ctx.moveTo(90, 80);
+      ctx.lineTo(96, 75);
+      ctx.lineTo(102, 80);
+      ctx.fillStyle = '#3F4F5B';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(108, 72);
+      ctx.lineTo(113, 68);
+      ctx.lineTo(118, 72);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(285, 45);
+      ctx.lineTo(290, 40);
+      ctx.lineTo(295, 45);
+      ctx.fill();
+      
+      // Additional accent: subtle sun reflection on meadow (yellowish highlight)
+      ctx.globalAlpha = 0.2;
+      ctx.beginPath();
+      ctx.ellipse(320, 215, 40, 15, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFF2B5';
+      ctx.fill();
+      ctx.globalAlpha = 1.0;
+      
+      // Final touch: light vignette effect? (very subtle border gradient)
+      const vignette = ctx.createLinearGradient(0, 0, 400, 250);
+      vignette.addColorStop(0, 'rgba(0,0,0,0.02)');
+      vignette.addColorStop(1, 'rgba(0,0,0,0.05)');
+      ctx.fillStyle = vignette;
+      ctx.fillRect(0, 0, 400, 250);
+    }
+
+    // Draw the initial scene when page loads
+    drawBeautifulScene();
+
+    // --------------------------------------------------------------
+    // DOWNLOAD FUNCTION (converts canvas to PNG and triggers download)
+    // --------------------------------------------------------------
+    function downloadCanvasAsImage() {
+      // We re-draw just in case any external interference occurred,
+      // but canvas content stays same, but ensures we always download latest.
+      // Also avoids any missing context. It's safe to re-call draw for consistency
+      drawBeautifulScene();   // ensures the scene is fresh before download
+      
+      // Use canvas.toBlob for optimal PNG generation
+      canvas.toBlob(function(blob) {
+        if (!blob) {
+          console.warn("Could not generate blob, fallback to dataURL");
+          // fallback: create dataURL if toBlob fails (legacy)
+          const dataURL = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.href = dataURL;
+          link.download = 'mountain_scene.png';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          return;
+        }
+        
+        // Create object URL from blob
+        const blobUrl = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = blobUrl;
+        anchor.download = 'landscape_download.png';   // custom filename
+        document.body.appendChild(anchor);
+        anchor.click();
+        
+        // Clean up: remove anchor and revoke blob URL to free memory
+        document.body.removeChild(anchor);
+        URL.revokeObjectURL(blobUrl);
+      }, 'image/png');
+    }
+
+    // Attach click event to download button
+    const downloadBtn = document.getElementById('downloadImageBtn');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        downloadCanvasAsImage();
+        // Optional micro feedback: button animation is already there
+        // Also we can provide a tiny vibration / feedback if needed but not required
+        const originalText = downloadBtn.innerHTML;
+        downloadBtn.innerHTML = '<i>⏳</i> Generating PNG...';
+        setTimeout(() => {
+          downloadBtn.innerHTML = originalText;
+        }, 800);
+      });
+    }
+    
+    // Redraw on window resize? Not needed because canvas resolution is fixed,
+    // but ensures if something changes we redraw on visibility change? (optional)
+    // For robustness, redraw when page becomes visible again (just in case)
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) {
+        drawBeautifulScene();
+      }
+    });
+    
+    // also redraw on orientation change (for better experience)
+    window.addEventListener('orientationchange', function() {
+      setTimeout(() => drawBeautifulScene(), 30);
+    });
+    
+    // small extra: if any browser zoom or something causes canvas scaling weirdness,
+    // redrawing ensures the graphic remains perfect
+    window.addEventListener('resize', function() {
+      // but canvas pixel dimensions stay 400x250 so no coordinate distortion, but we redraw anyway.
+      drawBeautifulScene();
+    });
+  })();
+</script><br>
+<dev>
+  <button class="btn">
+    <ki><p style=  
+      "margin-top:20px;"><a class="btn" href="lerncode.html">← Back</a></p></ki>
+  </button>
+</dev>
+</body>
+</html>

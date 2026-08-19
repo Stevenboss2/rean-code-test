@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Login</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: linear-gradient(145deg, #e9f0fc 0%, #d9e4f4 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main card container */
+    .login-container {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease;
+      overflow: hidden;
+    }
+
+    .login-card {
+      padding: 2.2rem 2rem 2.5rem;
+    }
+
+    /* brand & header */
+    .brand {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .brand-icon {
+      background: #1e3a8a;
+      width: 56px;
+      height: 56px;
+      border-radius: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 18px rgba(0, 35, 90, 0.15);
+    }
+
+    .brand-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: white;
+      stroke-width: 1.7;
+      fill: none;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f2b4d, #1e4a76);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+    }
+
+    .subhead {
+      color: #5b6e8c;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+
+    /* form groups */
+    .input-group {
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      color: #1f2b48;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    label svg {
+      width: 16px;
+      height: 16px;
+      stroke: #4f6f9f;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      font-family: 'Inter', monospace;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1.2rem;
+      background: #ffffff;
+      transition: all 0.2s;
+      outline: none;
+      font-weight: 500;
+      color: #0c1b33;
+    }
+
+    .input-field:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .input-field.error-input {
+      border-color: #e53e3e;
+      background-color: #fff8f8;
+    }
+
+    /* error messages */
+    .error-message {
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin-top: 0.35rem;
+      margin-left: 0.5rem;
+      color: #e53e3e;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.15s;
+      min-height: 1.2rem;
+    }
+
+    .error-message.show {
+      opacity: 1;
+    }
+
+    /* options row */
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem 0 1.6rem;
+      font-size: 0.85rem;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #2c3e66;
+      font-weight: 500;
+    }
+
+    .remember input {
+      accent-color: #2563eb;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: #0f2b6d;
+      text-decoration: underline;
+    }
+
+    /* login button */
+    .login-btn {
+      background: linear-gradient(95deg, #1e3a8a, #2563eb);
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(95deg, #15316b, #1d4ed8);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+    }
+
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* signup prompt */
+    .signup-prompt {
+      text-align: center;
+      margin-top: 2rem;
+      border-top: 1px solid #eef2f8;
+      padding-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #4b5a7c;
+    }
+
+    .signup-prompt a {
+      color: #2563eb;
+      font-weight: 700;
+      text-decoration: none;
+      margin-left: 6px;
+    }
+
+    .signup-prompt a:hover {
+      text-decoration: underline;
+    }
+
+    /* toast / notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #1e293b;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      background: #0f172ad9;
+    }
+
+    .toast-msg.show-toast {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    .btn{
+    display:inline-block;
+    background:var(--accent);
+    color: #fff;
+    padding:10px 16px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    box-shadow:0 4px 10px rgba(102,62,46,0.12);
+}
+   
+
+    /* demo credentials helper */
+    .demo-badge {
+      background: #eef3ff;
+      margin-top: 1rem;
+      border-radius: 1rem;
+      padding: 0.7rem;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #1f4a8b;
+      border: 1px dashed #b9d0f0;
+    }
+
+    .demo-badge span {
+      font-family: monospace;
+      background: #ffffffcc;
+      padding: 2px 8px;
+      border-radius: 30px;
+      margin: 0 4px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 1.8rem 1.5rem 2rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+      </div>
+      <h1>login account</h1>
+      <div class="subhead">Secure sign in to your account</div>
+    </div>
+
+    <form id="loginForm" action="#" method="POST" novalidate>
+      <!-- Email / Username field -->
+      <div class="input-group">
+        <label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          Email or Username
+        </label>
+        <input type="text" id="loginIdentifier" class="input-field" placeholder="hello@horizon.com / johndoe" autocomplete="username">
+        <div id="identifierError" class="error-message">
+          <span>⚠️</span> <span class="err-text"></span>
+        </div>
+      </div>
+
+      <!-- Password field -->
+      <div class="input-group">
+        <label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Password
+        </label>
+        <input type="password" id="loginPassword" class="input-field" placeholder="••••••••" autocomplete="current-password">
+        <div id="passwordError" class="error-message">
+          <span>⚠️</span> <span class="err-text"></span>
+        </div>
+      </div>
+
+      <div class="options-row">
+        <label class="remember">
+          <input type="checkbox" id="rememberCheckbox"> Remember me
+        </label>
+        <a href="#" class="forgot-link" id="forgotMock">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn" id="submitBtn">
+        <a href="hh.html"><span>Sign in</span></a>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+
+      <div class="signup-prompt">
+        Don't have an account?<a href="https://support.google.com/mail/answer/56256?hl=en" id="signupMock">Create account</a>
+      </div>
+
+      <div class="demo-badge">
+        🧪 <span>binphanhapich@gmail.com</span> or <span>admin.user</span> + any password (min 4 chars)
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toastNotification" class="toast-msg">✨ Welcome back, user!</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const form = document.getElementById('loginForm');
+    const identifierInput = document.getElementById('loginIdentifier');
+    const passwordInput = document.getElementById('loginPassword');
+    const identifierErrorDiv = document.getElementById('identifierError');
+    const passwordErrorDiv = document.getElementById('passwordError');
+    const identifierErrText = identifierErrorDiv.querySelector('.err-text');
+    const passwordErrText = passwordErrorDiv.querySelector('.err-text');
+    const rememberCheckbox = document.getElementById('rememberCheckbox');
+    const toastEl = document.getElementById('toastNotification');
+
+    // Helper: show toast with custom message for 2.2 sec
+    function showToast(message, isSuccess = true) {
+      toastEl.textContent = message || (isSuccess ? "✅ Login successful!" : "⚠️ Please fix errors");
+      toastEl.classList.add('show-toast');
+      setTimeout(() => {
+        toastEl.classList.remove('show-toast');
+      }, 2500);
+    }
+
+    // Clear all field-specific error styles
+    function clearFieldErrors() {
+      identifierInput.classList.remove('error-input');
+      passwordInput.classList.remove('error-input');
+      identifierErrorDiv.classList.remove('show');
+      passwordErrorDiv.classList.remove('show');
+      identifierErrText.innerText = '';
+      passwordErrText.innerText = '';
+    }
+
+    // Set error on specific field
+    function setFieldError(fieldType, message) {
+      if (fieldType === 'identifier') {
+        identifierInput.classList.add('error-input');
+        identifierErrText.innerText = message;
+        identifierErrorDiv.classList.add('show');
+      } else if (fieldType === 'password') {
+        passwordInput.classList.add('error-input');
+        passwordErrText.innerText = message;
+        passwordErrorDiv.classList.add('show');
+      }
+    }
+
+    // Core validation logic with flexible rules
+    function validateCredentials(identifier, password) {
+      let isValid = true;
+      clearFieldErrors();
+
+      // 1. Identifier validation: non-empty and either email-like or username with at least 3 chars
+      const trimmedId = identifier.trim();
+      if (trimmedId === "") {
+        setFieldError('identifier', 'Email or username is required');
+        isValid = false;
+      } else {
+        // Basic email regex or username length check (>=3 chars)
+        const emailPattern = /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/i;
+        const isEmailValid = emailPattern.test(trimmedId);
+        const isUsernameValid = /^[a-zA-Z0-9_.-]{3,30}$/.test(trimmedId);
+        
+        if (!isEmailValid && !isUsernameValid) {
+          setFieldError('identifier', 'Use valid email (name@domain.com) or username (3+ letters/numbers)');
+          isValid = false;
+        }
+      }
+
+      // 2. Password validation: at least 4 chars (demo-friendly but realistic)
+      const rawPassword = password;
+      if (rawPassword === "") {
+        setFieldError('password', 'Password cannot be empty');
+        isValid = false;
+      } else if (rawPassword.length < 4) {
+        setFieldError('password', 'Password must be at least 4 characters');
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    // Simulated "login" request — accepts any credentials that pass validation.
+    // In real app, you'd call an API endpoint.
+    function performLogin(identifier, password, rememberMe) {
+      return new Promise((resolve) => {
+        // Simulate network delay (350ms)
+        setTimeout(() => {
+          // For demo: any validation-passing credentials are accepted.
+          // Additional check: we can also accept hardcoded admin@horizon.com / any password >=4, but we already validated.
+          // To provide a richer demo: we also show specific welcome based on identifier.
+          let userName = identifier.trim();
+          // Extract name part from email if needed
+          if (userName.includes('@')) {
+            const localPart = userName.split('@')[0];
+            userName = localPart.replace(/[._-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+          } else {
+            userName = userName.replace(/[._-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+          }
+          resolve({ success: true, displayName: userName, remember: rememberMe });
+        }, 350);
+      });
+    }
+
+    // Save session / remember me (localStorage demo)
+    function saveRememberedUser(identifier, remember) {
+      if (remember && identifier && identifier.trim() !== "") {
+        localStorage.setItem('horizon_remember_user', identifier.trim());
+      } else if (!remember) {
+        localStorage.removeItem('horizon_remember_user');
+      }
+    }
+
+    // Load remembered user from localStorage on page load
+    function loadRememberedUser() {
+      const savedUser = localStorage.getItem('horizon_remember_user');
+      if (savedUser) {
+        identifierInput.value = savedUser;
+        rememberCheckbox.checked = true;
+        // optional: set focus but fine
+      } else {
+        rememberCheckbox.checked = false;
+      }
+    }
+
+    // After successful login: show toast, simulate redirect message, and reset form optionally?
+    // But we'll show a nice success message and reset errors, also keep 'remember'
+    function onLoginSuccess(displayName, remember) {
+      // store remember flag if needed (already stored in saveRememberedUser before)
+      showToast(`🎉 Welcome, ${displayName}! Login successful.`, true);
+      // For demo, reset form fields (but keep maybe identifier if remember)
+      // But we simulate a redirect feeling: clear password field for security but keep identifier if remember.
+      if (!remember) {
+        // if not remembered, we may keep identifier but clean? we decide: keep as user-friendly
+        // but usually after login you would navigate, but we just show success and optionally reset password.
+        passwordInput.value = '';
+      } else {
+        passwordInput.value = '';   // clear password always for safety after login simulation
+      }
+      // Additional effect: optionally disable submit for a moment? not needed.
+      // Also we could add a small class to button to indicate success but just toast.
+      // Also simulate that after login you might see "redirect" but we stay.
+      // Add a secondary visual: change border of container? no needed.
+    }
+
+    // main form submit handler
+    async function handleSubmit(event) {
+      event.preventDefault();
+      
+      const identifier = identifierInput.value;
+      const password = passwordInput.value;
+      const remember = rememberCheckbox.checked;
+
+      // Step 1: validate frontend fields
+      const isValid = validateCredentials(identifier, password);
+      if (!isValid) {
+        showToast("Please correct the errors before signing in", false);
+        return;
+      }
+
+      // Disable button while "logging in" to avoid double submit
+      const submitBtn = document.getElementById('submitBtn');
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.8';
+      submitBtn.innerHTML = '<span>⏳ Signing in...</span>';
+
+      try {
+        // Step 2: perform async login simulation
+        const result = await performLogin(identifier, password, remember);
+        if (result.success) {
+          // Save remember-me state in localStorage
+          saveRememberedUser(identifier, remember);
+          // handle success UI
+          onLoginSuccess(result.displayName, remember);
+          // Additional: for complete demo, you might also store a fake auth token in session.
+          sessionStorage.setItem('horizon_auth', 'mock_token_' + Date.now());
+        } else {
+          // This branch would be for server-side failure, but we always resolve success.
+          showToast("Unexpected error, please try again", false);
+        }
+      } catch (err) {
+        console.warn(err);
+        showToast("Network error: could not connect", false);
+      } finally {
+        // re-enable button
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.innerHTML = originalBtnText;
+      }
+    }
+
+    // Forgot password & signup demo alerts (just informative)
+    function attachMockHandlers() {
+      const forgotLink = document.getElementById('forgotMock');
+      const signupLink = document.getElementById('signupMock');
+      if (forgotLink) {
+        forgotLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast("📧 Password reset link sent to your email (demo)", true);
+        });
+      }
+      if (signupLink) {
+        signupLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast("✨ Create new account flow — demo version", true);
+        });
+      }
+    }
+
+    // Optional real-time inline error clearing when user starts typing (nice UX)
+    function attachLiveValidation() {
+      const clearIdentifierErrorOnInput = () => {
+        if (identifierInput.classList.contains('error-input')) {
+          identifierInput.classList.remove('error-input');
+          identifierErrorDiv.classList.remove('show');
+        }
+      };
+      const clearPasswordErrorOnInput = () => {
+        if (passwordInput.classList.contains('error-input')) {
+          passwordInput.classList.remove('error-input');
+          passwordErrorDiv.classList.remove('show');
+        }
+      };
+      identifierInput.addEventListener('input', clearIdentifierErrorOnInput);
+      passwordInput.addEventListener('input', clearPasswordErrorOnInput);
+    }
+
+    // load remembered user from storage, attach all events
+    function init() {
+      loadRememberedUser();
+      form.addEventListener('submit', handleSubmit);
+      attachMockHandlers();
+      attachLiveValidation();
+      // Additional: focus management
+      if (identifierInput.value === "") {
+        identifierInput.focus();
+      } else if (identifierInput.value && !passwordInput.value) {
+        passwordInput.focus();
+      }
+    }
+
+    init();
+  })();
+</script>
+    <p style="margin-top:20px;"><a class="btn" href="lerncode.html">← Back</a></p>
+</body>
+</html>

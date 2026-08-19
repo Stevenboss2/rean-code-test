@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Learning Hub | Master Python Programming</title>
+  <link rel="stylesheet" href="python.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🐍 Python Learning Hub</h1>
+    <p>Your complete guide to mastering Python programming | From basics to advanced concepts</p>
+  </div>
+
+  <div class="grid">
+    <!-- Python Basics Card -->
+    <div class="card">
+      <h2>📘 Python Basics</h2>
+      <h3>Variables & Data Types</h3>
+      <div class="code-block">
+        # Integer, Float, String, Boolean<br>
+        age = 25<br>
+        price = 19.99<br>
+        name = "Python"<br>
+        is_valid = True<br>
+        <br>
+        # Type checking<br>
+        print(type(age))  # <class 'int'>
+      </div>
+      <button class="try-button" onclick="runExample('basics')">▶ Run Example</button>
+      <div id="basics-output" class="output"></div>
+
+      <h3>Lists & Dictionaries</h3>
+      <div class="code-block">
+        fruits = ["apple", "banana", "cherry"]<br>
+        person = {"name": "John", "age": 30}<br>
+        <br>
+        fruits.append("orange")<br>
+        print(fruits[0])  # apple
+      </div>
+      <button class="try-button" onclick="runExample('lists')">▶ Run Example</button>
+      <div id="lists-output" class="output"></div>
+    </div>
+
+    <!-- Control Flow Card -->
+    <div class="card">
+      <h2>🔄 Control Flow</h2>
+      <h3>If-Else Statements</h3>
+      <div class="code-block">
+        score = 85<br>
+        if score >= 90:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;grade = "A"<br>
+        elif score >= 80:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;grade = "B"<br>
+        else:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;grade = "C"<br>
+        print(f"Grade: {grade}")
+      </div>
+      <button class="try-button" onclick="runExample('ifelse')">▶ Run Example</button>
+      <div id="ifelse-output" class="output"></div>
+
+      <h3>Loops</h3>
+      <div class="code-block">
+        # For loop<br>
+        for i in range(5):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;print(f"Count: {i}")<br>
+        <br>
+        # While loop<br>
+        count = 0<br>
+        while count < 3:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;print(f"While: {count}")<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;count += 1
+      </div>
+      <button class="try-button" onclick="runExample('loops')">▶ Run Example</button>
+      <div id="loops-output" class="output"></div>
+    </div>
+
+    <!-- Functions Card -->
+    <div class="card">
+      <h2>⚙️ Functions & Modules</h2>
+      <h3>Defining Functions</h3>
+      <div class="code-block">
+        def greet(name):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return f"Hello, {name}!"<br>
+        <br>
+        def add(a, b):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return a + b<br>
+        <br>
+        print(greet("Python"))<br>
+        print(add(10, 20))
+      </div>
+      <button class="try-button" onclick="runExample('functions')">▶ Run Example</button>
+      <div id="functions-output" class="output"></div>
+
+      <h3>Lambda Functions</h3>
+      <div class="code-block">
+        square = lambda x: x ** 2<br>
+        numbers = [1, 2, 3, 4]<br>
+        squares = list(map(lambda x: x**2, numbers))<br>
+        print(squares)  # [1, 4, 9, 16]
+      </div>
+      <button class="try-button" onclick="runExample('lambda')">▶ Run Example</button>
+      <div id="lambda-output" class="output"></div>
+    </div>
+
+    <!-- OOP Card -->
+    <div class="card">
+      <h2>🏗️ Object-Oriented Programming</h2>
+      <h3>Classes & Objects</h3>
+      <div class="code-block">
+        class Dog:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;def __init__(self, name, age):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.name = name<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.age = age<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;def bark(self):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return f"{self.name} says Woof!"<br>
+        <br>
+        my_dog = Dog("Buddy", 3)<br>
+        print(my_dog.bark())
+      </div>
+      <button class="try-button" onclick="runExample('oop')">▶ Run Example</button>
+      <div id="oop-output" class="output"></div>
+
+      <h3>Inheritance</h3>
+      <div class="code-block">
+        class Animal:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;def speak(self):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return "Sound"<br>
+        <br>
+        class Cat(Animal):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;def speak(self):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return "Meow!"<br>
+        <br>
+        cat = Cat()<br>
+        print(cat.speak())
+      </div>
+      <button class="try-button" onclick="runExample('inheritance')">▶ Run Example</button>
+      <div id="inheritance-output" class="output"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Python Console -->
+  <div class="console-card">
+    <div class="console-header">
+      🖥️ Interactive Python Console - Try your own code!
+    </div>
+    <div class="console-area" id="console-output">
+      <div>Python 3.12.0 (Interactive Console)</div>
+      <div>Type Python code and click Run. Try: print("Hello Python!")</div>
+      <div>>>> </div>
+    </div>
+    <div class="console-input-line">
+      <span class="console-prompt">>>&nbsp;</span>
+      <input type="text" id="console-input" class="console-input" placeholder="Enter Python code here..." onkeypress="handleConsoleKey(event)">
+      <button class="run-btn" onclick="runConsoleCode()">▶ Run</button>
+      <button class="run-btn clear-btn" onclick="clearConsole()">🗑️ Clear</button>
+    </div>
+  </div>
+
+  <!-- Learning Resources -->
+  <div class="card" style="margin-top: 25px;">
+    <h2>📚 Learning Path & Resources</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+      <div>
+        <h3>Beginner Level</h3>
+        <ul style="margin-left: 20px; line-height: 1.8;">
+          <li>✓ Variables & Data Types</li>
+          <li>✓ Basic Operators</li>
+          <li>✓ Strings & String Methods</li>
+          <li>✓ Lists, Tuples, Dictionaries</li>
+          <li>✓ If-Else Statements</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Intermediate Level</h3>
+        <ul style="margin-left: 20px; line-height: 1.8;">
+          <li>✓ Functions & Scope</li>
+          <li>✓ Loops & Iterations</li>
+          <li>✓ List Comprehensions</li>
+          <li>✓ Exception Handling</li>
+          <li>✓ File I/O Operations</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Advanced Level</h3>
+        <ul style="margin-left: 20px; line-height: 1.8;">
+          <li>✓ OOP (Classes & Objects)</li>
+          <li>✓ Decorators & Generators</li>
+          <li>✓ Modules & Packages</li>
+          <li>✓ Regular Expressions</li>
+          <li>✓ Testing & Debugging</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Function to safely execute Python-like code (simulated for learning)
+  function runExample(exampleId) {
+    const outputDiv = document.getElementById(`${exampleId}-output`);
+    let output = '';
+    
+    switch(exampleId) {
+      case 'basics':
+        output = `age = 25 → type: <class 'int'><br>
+price = 19.99 → type: <class 'float'><br>
+name = "Python" → type: <class 'str'><br>
+is_valid = True → type: <class 'bool'><br>
+<br>
+💡 Tip: Python is dynamically typed - variables can change type!`;
+        break;
+        
+      case 'lists':
+        output = `fruits = ["apple", "banana", "cherry"]<br>
+fruits.append("orange")<br>
+📋 List contents: ["apple", "banana", "cherry", "orange"]<br>
+First element: apple<br>
+Last element: orange<br>
+<br>
+person = {"name": "John", "age": 30}<br>
+👤 Person: {'name': 'John', 'age': 30}`;
+        break;
+        
+      case 'ifelse':
+        output = `score = 85<br>
+✓ Grade: B<br>
+<br>
+📝 Explanation: Since score (85) is between 80 and 89, grade is 'B'`;
+        break;
+        
+      case 'loops':
+        output = `For loop output:<br>
+Count: 0<br>
+Count: 1<br>
+Count: 2<br>
+Count: 3<br>
+Count: 4<br>
+<br>
+While loop output:<br>
+While: 0<br>
+While: 1<br>
+While: 2`;
+        break;
+        
+      case 'functions':
+        output = `greet("Python") → "Hello, Python!"<br>
+add(10, 20) → 30<br>
+<br>
+💡 Functions help organize reusable code!`;
+        break;
+        
+      case 'lambda':
+        output = `numbers = [1, 2, 3, 4]<br>
+squares = [1, 4, 9, 16]<br>
+<br>
+⚡ Lambda functions are one-line anonymous functions!`;
+        break;
+        
+      case 'oop':
+        output = `class Dog defined<br>
+my_dog = Dog("Buddy", 3)<br>
+🐕 Buddy says Woof!<br>
+<br>
+🎯 OOP helps model real-world objects!`;
+        break;
+        
+      case 'inheritance':
+        output = `class Animal (parent)<br>
+class Cat (child of Animal)<br>
+🐱 Cat says: Meow!<br>
+<br>
+🔄 Inheritance allows code reuse!`;
+        break;
+        
+      default:
+        output = 'Example output';
+    }
+    
+    outputDiv.innerHTML = output;
+    outputDiv.classList.add('show');
+    
+    // Auto-hide after 5 seconds
+    setTimeout(() => {
+      if(outputDiv.classList.contains('show')) {
+        outputDiv.classList.remove('show');
+      }
+    }, 8000);
+  }
+
+  // Interactive Python console simulation
+  let consoleHistory = [];
+  let historyIndex = -1;
+
+  function runConsoleCode() {
+    const input = document.getElementById('console-input');
+    const code = input.value.trim();
+    
+    if(code === '') return;
+    
+    // Add to history
+    consoleHistory.push(code);
+    historyIndex = consoleHistory.length;
+    
+    // Display the command
+    const consoleArea = document.getElementById('console-output');
+    const commandLine = document.createElement('div');
+    commandLine.innerHTML = `<span style="color:#4ec9b0">>>&nbsp;</span>${escapeHtml(code)}`;
+    consoleArea.appendChild(commandLine);
+    
+    // Simulate Python execution
+    const output = simulatePythonExecution(code);
+    if(output) {
+      const outputLine = document.createElement('div');
+      outputLine.style.color = '#ce9178';
+      outputLine.style.marginLeft = '20px';
+      outputLine.innerHTML = output;
+      consoleArea.appendChild(outputLine);
+    }
+    
+    // Scroll to bottom
+    consoleArea.scrollTop = consoleArea.scrollHeight;
+    
+    // Clear input
+    input.value = '';
+  }
+  
+  function simulatePythonExecution(code) {
+    try {
+      // Simple simulation for learning purposes
+      if(code.includes('print(')) {
+        // Extract what's inside print()
+        const match = code.match(/print\((.*)\)/);
+        if(match) {
+          let content = match[1];
+          // Remove quotes for string literals
+          if(content.startsWith('"') && content.endsWith('"') || 
+             content.startsWith("'") && content.endsWith("'")) {
+            content = content.slice(1, -1);
+          }
+          return content;
+        }
+        return '';
+      }
+      else if(code.includes('len(')) {
+        const match = code.match(/len\(["'](.*)["']\)/);
+        if(match) {
+          return String(match[1].length);
+        }
+        return '0';
+      }
+      else if(code.includes(' + ') || code.includes(' - ') || code.includes(' * ') || code.includes(' / ')) {
+        // Simple arithmetic
+        try {
+          // Safe evaluation for basic math
+          const result = eval(code);
+          return String(result);
+        } catch(e) {
+          return `Error: Invalid arithmetic expression`;
+        }
+      }
+      else if(code === 'help()' || code === 'help') {
+        return `Welcome to Python Help!<br>
+Available functions: print(), len(), type(), range()<br>
+Try: print("Hello") or len("Python")`;
+      }
+      else if(code === 'exit()' || code === 'quit()') {
+        return "Type 'clear' to clear console or continue coding!";
+      }
+      else if(code === 'clear') {
+        clearConsole();
+        return '';
+      }
+      else {
+        // Variable assignment simulation (very basic)
+        if(code.includes('=')) {
+          return `✓ Variable defined: ${code.split('=')[0].trim()}`;
+        }
+        return `Executed: ${escapeHtml(code)}<br>
+💡 Tip: Try print("your text") or simple math like 5+3`;
+      }
+    } catch(e) {
+      return `Error: ${e.message}`;
+    }
+  }
+  
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+  
+  function clearConsole() {
+    const consoleArea = document.getElementById('console-output');
+    consoleArea.innerHTML = `
+      <div>Python 3.12.0 (Interactive Console)</div>
+      <div>Type Python code and click Run. Try: print("Hello Python!")</div>
+      <div>>>> </div>
+    `;
+  }
+  
+  function handleConsoleKey(event) {
+    if(event.key === 'Enter') {
+      runConsoleCode();
+    } else if(event.key === 'ArrowUp') {
+      // Navigate history up
+      if(historyIndex > 0) {
+        historyIndex--;
+        const input = document.getElementById('console-input');
+        input.value = consoleHistory[historyIndex];
+      }
+    } else if(event.key === 'ArrowDown') {
+      // Navigate history down
+      if(historyIndex < consoleHistory.length - 1) {
+        historyIndex++;
+        const input = document.getElementById('console-input');
+        input.value = consoleHistory[historyIndex];
+      } else if(historyIndex === consoleHistory.length - 1) {
+        historyIndex = consoleHistory.length;
+        document.getElementById('console-input').value = '';
+      }
+    }
+  }
+  
+  // Add some initial tips
+  console.log('Python Learning Hub ready!');
+</script>
+<dev calss="btn">
+  <a href="lerncode.html">← Back</a></p>
+
+</dev>
+</body>
+</html>

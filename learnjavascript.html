@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Mastery Hub | Learn JS Interactively</title>
+  <link rel="stylesheet" href="java.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🚀 JavaScript Mastery Hub</h1>
+    <p>Learn JavaScript interactively | From basics to advanced concepts with live code execution</p>
+  </div>
+
+  <div class="grid">
+    <!-- Basics Card -->
+    <div class="card">
+      <h2>📖 JavaScript Basics</h2>
+      <h3>Variables & Data Types</h3>
+      <div class="code-block">
+        <span class="comment">// Different ways to declare variables</span><br>
+        <span class="keyword">let</span> name = <span class="string">"John"</span>;<br>
+        <span class="keyword">const</span> age = <span class="number">25</span>;<br>
+        <span class="keyword">var</span> isStudent = <span class="keyword">true</span>;<br>
+        <br>
+        <span class="comment">// Data types</span><br>
+        <span class="keyword">let</span> string = <span class="string">"Hello"</span>;<br>
+        <span class="keyword">let</span> number = <span class="number">42</span>;<br>
+        <span class="keyword">let</span> array = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];<br>
+        <span class="keyword">let</span> object = {name: <span class="string">"JS"</span>, year: <span class="number">1995</span>};
+      </div>
+      <button class="run-btn" onclick="runJSExample('basics')">▶ Run Code</button>
+      <div id="basics-output" class="output"></div>
+
+      <h3>Template Literals</h3>
+      <div class="code-block">
+        <span class="keyword">let</span> firstName = <span class="string">"Alice"</span>;<br>
+        <span class="keyword">let</span> greeting = `<span class="string">Hello, ${firstName}! Welcome to JS</span>`;<br>
+        console.log(greeting);
+      </div>
+      <button class="run-btn" onclick="runJSExample('template')">▶ Run Code</button>
+      <div id="template-output" class="output"></div>
+    </div>
+
+    <!-- Functions & Arrays Card -->
+    <div class="card">
+      <h2>⚡ Functions & Arrays</h2>
+      <h3>Function Declarations</h3>
+      <div class="code-block">
+        <span class="comment">// Regular function</span><br>
+        <span class="keyword">function</span> <span class="function">add</span>(a, b) {<br>
+        &nbsp;&nbsp;<span class="keyword">return</span> a + b;<br>
+        }<br>
+        <br>
+        <span class="comment">// Arrow function</span><br>
+        <span class="keyword">const</span> multiply = (a, b) => a * b;<br>
+        <br>
+        console.log(add(<span class="number">5</span>, <span class="number">3</span>));<br>
+        console.log(multiply(<span class="number">4</span>, <span class="number">2</span>));
+      </div>
+      <button class="run-btn" onclick="runJSExample('functions')">▶ Run Code</button>
+      <div id="functions-output" class="output"></div>
+
+      <h3>Array Methods</h3>
+      <div class="code-block">
+        <span class="keyword">const</span> numbers = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];<br>
+        <span class="comment">// Map - transform array</span><br>
+        <span class="keyword">const</span> doubled = numbers.map(n => n * <span class="number">2</span>);<br>
+        <span class="comment">// Filter - select items</span><br>
+        <span class="keyword">const</span> evens = numbers.filter(n => n % <span class="number">2</span> === <span class="number">0</span>);<br>
+        <span class="comment">// Reduce - accumulate values</span><br>
+        <span class="keyword">const</span> sum = numbers.reduce((acc, n) => acc + n, <span class="number">0</span>);
+      </div>
+      <button class="run-btn" onclick="runJSExample('arrays')">▶ Run Code</button>
+      <div id="arrays-output" class="output"></div>
+    </div>
+
+    <!-- Objects & DOM Card -->
+    <div class="card">
+      <h2>🎯 Objects & DOM</h2>
+      <h3>Object Manipulation</h3>
+      <div class="code-block">
+        <span class="keyword">const</span> person = {<br>
+        &nbsp;&nbsp;name: <span class="string">"Bob"</span>,<br>
+        &nbsp;&nbsp;age: <span class="number">30</span>,<br>
+        &nbsp;&nbsp;greet() {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> `<span class="string">Hi, I'm ${this.name}</span>`;<br>
+        &nbsp;&nbsp;}<br>
+        };<br>
+        <br>
+        <span class="comment">// Destructuring</span><br>
+        <span class="keyword">const</span> { name, age } = person;<br>
+        console.log(name, age);
+      </div>
+      <button class="run-btn" onclick="runJSExample('objects')">▶ Run Code</button>
+      <div id="objects-output" class="output"></div>
+
+      <h3>DOM Manipulation</h3>
+      <div class="code-block">
+        <span class="comment">// Create element</span><br>
+        <span class="keyword">const</span> div = document.createElement(<span class="string">'div'</span>);<br>
+        div.textContent = <span class="string">'Hello DOM!'</span>;<br>
+        div.style.color = <span class="string">'red'</span>;<br>
+        <span class="comment">// document.body.appendChild(div);</span>
+      </div>
+      <button class="run-btn" onclick="runJSExample('dom')">▶ Run Code</button>
+      <div id="dom-output" class="output"></div>
+    </div>
+
+    <!-- Advanced Concepts Card -->
+    <div class="card">
+      <h2>🔥 Advanced Concepts</h2>
+      <h3>Promises & Async</h3>
+      <div class="code-block">
+        <span class="comment">// Promise example</span><br>
+        <span class="keyword">const</span> fetchData = <span class="keyword">new</span> Promise((resolve) => {<br>
+        &nbsp;&nbsp;setTimeout(() => resolve(<span class="string">"Data loaded!"</span>), <span class="number">1000</span>);<br>
+        });<br>
+        <br>
+        <span class="comment">// Async/Await</span><br>
+        <span class="keyword">async function</span> <span class="function">getData</span>() {<br>
+        &nbsp;&nbsp;<span class="keyword">const</span> result = <span class="keyword">await</span> fetchData;<br>
+        &nbsp;&nbsp;console.log(result);<br>
+        }
+      </div>
+      <button class="run-btn" onclick="runJSExample('async')">▶ Run Code</button>
+      <div id="async-output" class="output"></div>
+
+      <h3>Closures</h3>
+      <div class="code-block">
+        <span class="keyword">function</span> <span class="function">counter</span>() {<br>
+        &nbsp;&nbsp;<span class="keyword">let</span> count = <span class="number">0</span>;<br>
+        &nbsp;&nbsp;<span class="keyword">return function</span>() {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;count++;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> count;<br>
+        &nbsp;&nbsp;};<br>
+        }<br>
+        <br>
+        <span class="keyword">const</span> increment = counter();<br>
+        console.log(increment()); <span class="comment">// 1</span><br>
+        console.log(increment()); <span class="comment">// 2</span>
+      </div>
+      <button class="run-btn" onclick="runJSExample('closures')">▶ Run Code</button>
+      <div id="closures-output" class="output"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Playground -->
+  <div class="playground">
+    <h2>🎮 Live JavaScript Playground</h2>
+    <p>Write, edit, and run JavaScript code instantly! Try any JavaScript concept here.</p>
+    <div class="playground-editor">
+      <textarea id="playground-code" placeholder="Write your JavaScript code here...">// Try your own JavaScript code!
+console.log("Hello from playground!");
+
+// Test array methods
+const fruits = ["apple", "banana", "cherry"];
+fruits.forEach(fruit => console.log(fruit));
+
+// Try calculations
+const sum = 10 + 20;
+console.log("Sum:", sum);
+
+// Object example
+const user = { name: "Developer", level: "JS Master" };
+console.log(user);</textarea>
+      <button class="run-btn" onclick="runPlayground()" style="margin-top: 15px;">▶ Run Playground Code</button>
+      <button class="run-btn" onclick="clearPlayground()" style="background: #666;">🗑️ Clear Output</button>
+    </div>
+    <div class="playground-output" id="playground-output">
+      <strong>📤 Output:</strong><br>
+      <span id="playground-result">Ready to run your code!</span>
+    </div>
+  </div>
+
+  <!-- Coding Challenges -->
+  <div class="card challenge-card" style="margin-top: 25px;">
+    <h2>💪 JavaScript Challenges</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+      <div>
+        <h3>Challenge 1: FizzBuzz</h3>
+        <div class="code-block">
+          // Print numbers 1-15<br>
+          // Multiples of 3 → "Fizz"<br>
+          // Multiples of 5 → "Buzz"<br>
+          // Both → "FizzBuzz"
+        </div>
+        <button class="run-btn" onclick="runChallenge(1)">▶ Solve Challenge 1</button>
+        <div id="challenge1-output" class="output"></div>
+      </div>
+      <div>
+        <h3>Challenge 2: Palindrome Checker</h3>
+        <div class="code-block">
+          // Check if "racecar" is palindrome<br>
+          // Function should return true/false
+        </div>
+        <button class="run-btn" onclick="runChallenge(2)">▶ Solve Challenge 2</button>
+        <div id="challenge2-output" class="output"></div>
+      </div>
+      <div>
+        <h3>Challenge 3: Array Sum</h3>
+        <div class="code-block">
+          // Sum all numbers in array<br>
+          // [1,2,3,4,5] → 15
+        </div>
+        <button class="run-btn" onclick="runChallenge(3)">▶ Solve Challenge 3</button>
+        <div id="challenge3-output" class="output"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Tips -->
+  <div class="tips">
+    <h3>💡 Pro JavaScript Tips</h3>
+    <ul>
+      <li><strong>Use const by default</strong> - Use let only when you need to reassign, avoid var</li>
+      <li><strong>Arrow functions</strong> provide concise syntax and lexical 'this' binding</li>
+      <li><strong>Destructuring</strong> makes working with objects and arrays cleaner</li>
+      <li><strong>Spread operator (...)</strong> is great for copying arrays/objects</li>
+      <li><strong>Optional chaining (?.)</strong> prevents errors when accessing nested properties</li>
+      <li><strong>Nullish coalescing (??)</strong> provides better default value handling</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // Function to safely run JavaScript examples
+  function runJSExample(exampleId) {
+    const outputDiv = document.getElementById(`${exampleId}-output`);
+    let result = '';
+    let consoleOutput = [];
+    
+    // Capture console.log
+    const originalLog = console.log;
+    console.log = function(...args) {
+      consoleOutput.push(args.map(arg => {
+        if (typeof arg === 'object') return JSON.stringify(arg, null, 2);
+        return String(arg);
+      }).join(' '));
+      originalLog. apply(console, args);
+    };
+    
+    try {
+      switch(exampleId) {
+        case 'basics':
+          let name = "John";
+          const age = 25;
+          var isStudent = true;
+          let string = "Hello";
+          let number = 42;
+          let array = [1, 2, 3];
+          let object = {name: "JS", year: 1995};
+          console.log(`Name: ${name}, Age: ${age}, Is Student: ${isStudent}`);
+          console.log(`String: ${string}, Number: ${number}`);
+          console.log(`Array: [${array}]`);
+          console.log(`Object:`, object);
+          break;
+          
+        case 'template':
+          let firstName = "Alice";
+          let greeting = `Hello, ${firstName}! Welcome to JS`;
+          console.log(greeting);
+          break;
+          
+        case 'functions':
+          function add(a, b) { return a + b; }
+          const multiply = (a, b) => a * b;
+          console.log(`5 + 3 = ${add(5, 3)}`);
+          console.log(`4 × 2 = ${multiply(4, 2)}`);
+          break;
+          
+        case 'arrays':
+          const numbers = [1, 2, 3, 4, 5];
+          const doubled = numbers.map(n => n * 2);
+          const evens = numbers.filter(n => n % 2 === 0);
+          const sum = numbers.reduce((acc, n) => acc + n, 0);
+          console.log(`Original: [${numbers}]`);
+          console.log(`Doubled: [${doubled}]`);
+          console.log(`Evens: [${evens}]`);
+          console.log(`Sum: ${sum}`);
+          break;
+          
+        case 'objects':
+          const person = {
+            name: "Bob",
+            age: 30,
+            greet() { return `Hi, I'm ${this.name}`; }
+          };
+          const { name: personName, age: personAge } = person;
+          console.log(`Name: ${personName}, Age: ${personAge}`);
+          console.log(person.greet());
+          break;
+          
+        case 'dom':
+          console.log("DOM manipulation example:");
+          console.log("// Create element");
+          console.log("const div = document.createElement('div');");
+          console.log("div.textContent = 'Hello DOM!';");
+          console.log("div.style.color = 'red';");
+          console.log("✓ DOM concepts demonstrated");
+          break;
+          
+        case 'async':
+          const fetchData = new Promise((resolve) => {
+            setTimeout(() => resolve("Data loaded!"), 100);
+          });
+          async function getData() {
+            const result = await fetchData;
+            console.log(result);
+          }
+        getData();
+          break;
+          
+        case 'closures':
+          function counter() {
+            let count = 0;
+            return function() {
+              count++;
+              return count;
+            };
+          }
+          const increment = counter();
+          console.log(`First call: ${increment()}`);
+          console.log(`Second call: ${increment()}`);
+          console.log(`Third call: ${increment()}`);
+          break;
+          
+        default:
+          console.log("Example executed!");
+      }
+      
+      result = consoleOutput.join('\n');
+      if (!result) result = "✓ Code executed successfully! (No console output)";
+      
+    } catch(error) {
+      result = `❌ Error: ${error.message}`;
+    }
+    
+    // Restore console.log
+    console.log = originalLog;
+    
+    outputDiv.innerHTML = result.replace(/\n/g, '<br>');
+    outputDiv.classList.add('show');
+    
+    setTimeout(() => {
+      if(outputDiv.classList.contains('show')) {
+        outputDiv.classList.remove('show');
+      }
+    }, 8000);
+  }
+  
+  // Run playground code
+  function runPlayground() {
+    const code = document.getElementById('playground-code').value;
+    const resultDiv = document.getElementById('playground-result');
+    let consoleOutput = [];
+    
+    const originalLog = console.log;
+    console.log = function(...args) {
+      consoleOutput.push(args.map(arg => {
+        if (typeof arg === 'object') return JSON.stringify(arg, null, 2);
+        return String(arg);
+      }).join(' '));
+      originalLog.apply(console, args);
+    };
+    
+    try {
+      // Create a new Function to run the code in a controlled scope
+      const runnableCode = new Function(code);
+      runnableCode();
+      
+      let output = consoleOutput.join('\n');
+      if (output) {
+        resultDiv.innerHTML = output.replace(/\n/g, '<br>');
+      } else {
+        resultDiv.innerHTML = '✓ Code executed successfully! (No console output)';
+      }
+    } catch(error) {
+      resultDiv.innerHTML = `❌ Error: ${error.message}`;
+    }
+    
+    console.log = originalLog;
+  }
+  
+  function clearPlayground() {
+    document.getElementById('playground-result').innerHTML = 'Ready to run your code!';
+    document.getElementById('playground-code').value = `// Try your own JavaScript code!
+console.log("Hello from playground!");
+
+// Test array methods
+const fruits = ["apple", "banana", "cherry"];
+fruits.forEach(fruit => console.log(fruit));
+
+// Try calculations
+const sum = 10 + 20;
+console.log("Sum:", sum);
+
+// Object example
+const user = { name: "Developer", level: "JS Master" };
+console.log(user);`;
+  }
+  
+  // Run coding challenges
+  function runChallenge(challengeNum) {
+    const outputDiv = document.getElementById(`challenge${challengeNum}-output`);
+    let result = '';
+    
+    switch(challengeNum) {
+      case 1: // FizzBuzz
+        let fizzBuzzOutput = [];
+        for(let i = 1; i <= 15; i++) {
+          if(i % 15 === 0) fizzBuzzOutput.push("FizzBuzz");
+          else if(i % 3 === 0) fizzBuzzOutput.push("Fizz");
+          else if(i % 5 === 0) fizzBuzzOutput.push("Buzz");
+          else fizzBuzzOutput.push(i);
+        }
+        result = `FizzBuzz Solution:\n${fizzBuzzOutput.join(', ')}`;
+        break;
+        
+      case 2: // Palindrome
+        function isPalindrome(str) {
+          const cleaned = str.toLowerCase().replace(/[^a-z]/g, '');
+          return cleaned === cleaned.split('').reverse().join('');
+        }
+        const testWords = ['racecar', 'hello', 'level', 'world'];
+        result = "Palindrome Checker:\n";
+        testWords.forEach(word => {
+          result += `"${word}" → ${isPalindrome(word) ? '✓ Palindrome' : '✗ Not palindrome'}\n`;
+        });
+        break;
+        
+      case 3: // Array Sum
+        const arr = [1, 2, 3, 4, 5];
+        const arraySum = arr.reduce((acc, num) => acc + num, 0);
+        result = `Array: [${arr}]\nSum: ${arraySum}\n\nAlternative methods:\n`;
+        result += `• Using reduce: ${arr.reduce((a,b) => a+b, 0)}\n`;
+        result += `• Using for loop: ${(function() { let s=0; for(let n of arr) s+=n; return s; })()}`;
+        break;
+    }
+    
+    outputDiv.innerHTML = result.replace(/\n/g, '<br>');
+    outputDiv.classList.add('show');
+    
+    setTimeout(() => {
+      if(outputDiv.classList.contains('show')) {
+        outputDiv.classList.remove('show');
+      }
+    }, 10000);
+  }
+  
+  // Add some initial info to console
+  console.log("JavaScript Learning Hub loaded! Try the interactive playground!");
+</script>
+    <p style="margin-top:20px;"><a class="btn" href="lerncode.html">← Back</a></p>
+</body>
+</html>

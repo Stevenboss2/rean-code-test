@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Mastery Hub | Learn C++ Programming Interactively</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #004d7a 0%, #008793 50%, #00bfa5 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+      padding: 30px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .header h1 span {
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      color: #008793;
+      margin-bottom: 15px;
+      border-bottom: 3px solid #00bfa5;
+      padding-bottom: 10px;
+    }
+
+    .card h3 {
+      color: #004d7a;
+      margin: 15px 0 10px 0;
+    }
+
+    .code-block {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 10px;
+      font-family: 'Courier New', 'Fira Code', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 15px 0;
+      line-height: 1.6;
+    }
+
+    .code-block .keyword { color: #66d9ef; }
+    .code-block .type { color: #a6e22e; }
+    .code-block .string { color: #e6db74; }
+    .code-block .number { color: #ae81ff; }
+    .code-block .comment { color: #75715e; }
+    .code-block .function { color: #f92672; }
+
+    .run-btn {
+      background: linear-gradient(135deg, #008793, #00bfa5);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-right: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .run-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,135,147,0.3);
+    }
+
+    .output {
+      background: #f5f5f5;
+      border-left: 4px solid #00bfa5;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      display: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .output.show {
+      display: block;
+    }
+
+    .memory-visual {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .playground {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-top: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .playground h2 {
+      color: #008793;
+      margin-bottom: 15px;
+    }
+
+    .playground-editor {
+      background: #1e1e1e;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .playground textarea {
+      width: 100%;
+      background: #2d2d2d;
+      color: #f8f8f2;
+      border: none;
+      padding: 15px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      border-radius: 8px;
+      resize: vertical;
+      min-height: 250px;
+    }
+
+    .playground textarea:focus {
+      outline: 2px solid #00bfa5;
+    }
+
+    .playground-output {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      font-family: 'Courier New', monospace;
+      min-height: 120px;
+      white-space: pre-wrap;
+    }
+
+    .concepts-list {
+      background: #e0f2f1;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 25px;
+    }
+
+    .concepts-list h3 {
+      color: #004d7a;
+      margin-bottom: 15px;
+    }
+
+    .concepts-list ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      list-style: none;
+    }
+
+    .concepts-list li {
+      padding: 8px;
+      background: white;
+      border-radius: 8px;
+      margin: 5px;
+      text-align: center;
+      font-weight: bold;
+      color: #008793;
+    }
+.btn{
+    display:inline-block;
+    background:var(--accent);
+    color: #fff;
+    padding:10px 16px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    box-shadow:0 4px 10px rgba(102,62,46,0.12);
+}
+   
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>⚡ C++ <span>Mastery Hub</span></h1>
+    <p>Learn C++ programming interactively | From basic syntax to advanced OOP and memory management</p>
+  </div>
+
+  <div class="grid">
+    <!-- Basics Card -->
+    <div class="card">
+      <h2>📘 C++ Fundamentals</h2>
+      <h3>Hello World & Basic Syntax</h3>
+      <div class="code-block">
+        <span class="comment">#include &lt;iostream&gt;</span><br>
+        <span class="keyword">using namespace</span> std;<br>
+        <br>
+        <span class="type">int</span> <span class="function">main</span>() {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="string">"Hello, C++!"</span> &lt;&lt; endl;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="number">0</span>;<br>
+        }
+      </div>
+      <button class="run-btn" onclick="runCppExample('hello')">▶ Run Example</button>
+      <div id="hello-output" class="output"></div>
+
+      <h3>Variables & Data Types</h3>
+      <div class="code-block">
+        <span class="type">int</span> age = <span class="number">25</span>;<br>
+        <span class="type">double</span> price = <span class="number">19.99</span>;<br>
+        <span class="type">char</span> grade = <span class="string">'A'</span>;<br>
+        <span class="type">bool</span> isActive = <span class="keyword">true</span>;<br>
+        <span class="type">string</span> name = <span class="string">"John"</span>;
+      </div>
+      <button class="run-btn" onclick="runCppExample('variables')">▶ Run Example</button>
+      <div id="variables-output" class="output"></div>
+    </div>
+
+    <!-- Control Flow Card -->
+    <div class="card">
+      <h2>🔄 Control Flow</h2>
+      <h3>If-Else Statements</h3>
+      <div class="code-block">
+        <span class="type">int</span> score = <span class="number">85</span>;<br>
+        <span class="keyword">if</span> (score >= <span class="number">90</span>) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="string">"Grade A"</span>;<br>
+        } <span class="keyword">else if</span> (score >= <span class="number">80</span>) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="string">"Grade B"</span>;<br>
+        } <span class="keyword">else</span> {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="string">"Grade C"</span>;<br>
+        }
+      </div>
+      <button class="run-btn" onclick="runCppExample('ifelse')">▶ Run Example</button>
+      <div id="ifelse-output" class="output"></div>
+
+      <h3>Loops</h3>
+      <div class="code-block">
+        <span class="comment">// For loop</span><br>
+        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i < <span class="number">5</span>; i++) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; i &lt;&lt; <span class="string">" "</span>;<br>
+        }<br>
+        <br>
+        <span class="comment">// While loop</span><br>
+        <span class="type">int</span> count = <span class="number">0</span>;<br>
+        <span class="keyword">while</span> (count < <span class="number">3</span>) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; count &lt;&lt; <span class="string">" "</span>;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;count++;<br>
+        }
+      </div>
+      <button class="run-btn" onclick="runCppExample('loops')">▶ Run Example</button>
+      <div id="loops-output" class="output"></div>
+    </div>
+
+    <!-- Functions & Arrays Card -->
+    <div class="card">
+      <h2>⚙️ Functions & Arrays</h2>
+      <h3>Functions</h3>
+      <div class="code-block">
+        <span class="type">int</span> <span class="function">add</span>(<span class="type">int</span> a, <span class="type">int</span> b) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> a + b;<br>
+        }<br>
+        <br>
+        <span class="type">void</span> <span class="function">greet</span>(<span class="type">string</span> name) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="string">"Hello, "</span> &lt;&lt; name &lt;&lt; endl;<br>
+        }
+      </div>
+      <button class="run-btn" onclick="runCppExample('functions')">▶ Run Example</button>
+      <div id="functions-output" class="output"></div>
+
+      <h3>Arrays</h3>
+      <div class="code-block">
+        <span class="type">int</span> numbers[<span class="number">5</span>] = {<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>};<br>
+        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i < <span class="number">5</span>; i++) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; numbers[i] &lt;&lt; <span class="string">" "</span>;<br>
+        }
+      </div>
+      <button class="run-btn" onclick="runCppExample('arrays')">▶ Run Example</button>
+      <div id="arrays-output" class="output"></div>
+    </div>
+
+    <!-- OOP Card -->
+    <div class="card">
+      <h2>🏗️ Object-Oriented Programming</h2>
+      <h3>Classes & Objects</h3>
+      <div class="code-block">
+        <span class="keyword">class</span> <span class="type">Car</span> {<br>
+        <span class="keyword">public</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">string</span> brand;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">int</span> year;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">void</span> <span class="function">display</span>() {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; brand &lt;&lt; <span class="string">" ("</span> &lt;&lt; year &lt;&lt; <span class="string">")"</span> &lt;&lt; endl;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+        };
+      </div>
+      <button class="run-btn" onclick="runCppExample('oop')">▶ Run Example</button>
+      <div id="oop-output" class="output"></div>
+
+      <h3>Constructor & Inheritance</h3>
+      <div class="code-block">
+        <span class="keyword">class</span> <span class="type">Animal</span> {<br>
+        <span class="keyword">public</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">virtual</span> <span class="type">void</span> <span class="function">speak</span>() {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="string">"Sound"</span> &lt;&lt; endl;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+        };<br>
+        <br>
+        <span class="keyword">class</span> <span class="type">Dog</span> : <span class="keyword">public</span> Animal {<br>
+        <span class="keyword">public</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">void</span> <span class="function">speak</span>() <span class="keyword">override</span> {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="string">"Woof!"</span> &lt;&lt; endl;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+        };
+      </div>
+      <button class="run-btn" onclick="runCppExample('inheritance')">▶ Run Example</button>
+      <div id="inheritance-output" class="output"></div>
+    </div>
+  </div>
+
+  <!-- Advanced Concepts Card -->
+  <div class="grid">
+    <div class="card">
+      <h2>🔧 Pointers & Memory</h2>
+      <h3>Pointer Basics</h3>
+      <div class="code-block">
+        <span class="type">int</span> value = <span class="number">42</span>;<br>
+        <span class="type">int</span>* ptr = &value;<br>
+        cout &lt;&lt; <span class="string">"Value: "</span> &lt;&lt; *ptr &lt;&lt; endl;<br>
+        cout &lt;&lt; <span class="string">"Address: "</span> &lt;&lt; ptr &lt;&lt; endl;
+      </div>
+      <button class="run-btn" onclick="runCppExample('pointers')">▶ Run Example</button>
+      <div id="pointers-output" class="output"></div>
+
+      <h3>Dynamic Memory</h3>
+      <div class="code-block">
+        <span class="type">int</span>* arr = <span class="keyword">new</span> <span class="type">int</span>[<span class="number">5</span>];<br>
+        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i < <span class="number">5</span>; i++) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;arr[i] = i * <span class="number">10</span>;<br>
+        }<br>
+        <span class="keyword">delete</span>[] arr; <span class="comment">// Free memory</span>
+      </div>
+      <button class="run-btn" onclick="runCppExample('dynamic')">▶ Run Example</button>
+      <div id="dynamic-output" class="output"></div>
+    </div>
+
+    <div class="card">
+      <h2>📚 STL Containers</h2>
+      <h3>Vector & Map</h3>
+      <div class="code-block">
+        <span class="comment">#include &lt;vector&gt;</span><br>
+        <span class="comment">#include &lt;map&gt;</span><br>
+        <br>
+        vector&lt;<span class="type">int</span>&gt; vec = {<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>};<br>
+        vec.push_back(<span class="number">4</span>);<br>
+        <br>
+        map&lt;<span class="type">string</span>, <span class="type">int</span>&gt; ages;<br>
+        ages[<span class="string">"Alice"</span>] = <span class="number">25</span>;<br>
+        ages[<span class="string">"Bob"</span>] = <span class="number">30</span>;
+      </div>
+      <button class="run-btn" onclick="runCppExample('stl')">▶ Run Example</button>
+      <div id="stl-output" class="output"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Playground -->
+  <div class="playground">
+    <h2>💻 Live C++ Playground</h2>
+    <p>Write and test C++ code in your browser! Try any concept you're learning.</p>
+    <div class="playground-editor">
+      <textarea id="cpp-code" placeholder="Write your C++ code here...">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    // Try your own C++ code!
+    cout &lt;&lt; "Welcome to C++ Playground!" &lt;&lt; endl;
+    
+    // Test variables
+    int x = 10;
+    int y = 20;
+    cout &lt;&lt; "Sum: " &lt;&lt; x + y &lt;&lt; endl;
+    
+    // Test loop
+    for(int i = 1; i &lt;= 5; i++) {
+        cout &lt;&lt; i &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    
+    return 0;
+}</textarea>
+      <button class="run-btn" onclick="runCppPlayground()" style="margin-top: 15px;">▶ Run C++ Code</button>
+      <button class="run-btn" onclick="clearCppPlayground()" style="background: #666;">🗑️ Clear Output</button>
+    </div>
+    <div class="playground-output" id="cpp-playground-output">
+      <strong>📤 Program Output:</strong><br>
+      <span id="cpp-result">Ready to run your C++ code!</span>
+    </div>
+  </div>
+
+  <!-- Key Concepts -->
+  <div class="concepts-list">
+    <h3>🎯 Essential C++ Concepts to Master</h3>
+    <ul>
+      <li>Variables & Data Types</li>
+      <li>Control Structures</li>
+      <li>Functions & Overloading</li>
+      <li>Arrays & Strings</li>
+      <li>Pointers & References</li>
+      <li>Dynamic Memory</li>
+      <li>Classes & Objects</li>
+      <li>Inheritance</li>
+      <li>Polymorphism</li>
+      <li>Templates</li>
+      <li>STL Containers</li>
+      <li>Exception Handling</li>
+      <li>File I/O</li>
+      <li>Smart Pointers</li>
+      <li>Move Semantics</li>
+    </ul>
+    <div class="memory-visual">
+      <strong>💡 Pro Tip:</strong> C++ gives you fine control over memory. Always match 'new' with 'delete' and 'new[]' with 'delete[]' to prevent memory leaks!
+    </div>
+  </div>
+</div>
+
+<script>
+  // Simulate C++ code execution for educational purposes
+  function runCppExample(exampleId) {
+    const outputDiv = document.getElementById(`${exampleId}-output`);
+    let output = '';
+    
+    switch(exampleId) {
+      case 'hello':
+        output = `Hello, C++!\n\n✅ Program executed successfully!\n📝 Note: C++ requires a main() function as the entry point.`;
+        break;
+        
+      case 'variables':
+        output = `Variables declared:\n• int age = 25\n• double price = 19.99\n• char grade = 'A'\n• bool isActive = true\n• string name = "John"\n\n📊 Memory sizes:\nint: 4 bytes\ndouble: 8 bytes\nchar: 1 byte\nbool: 1 byte`;
+        break;
+        
+      case 'ifelse':
+        output = `Score: 85\nGrade: B\n\n🔍 Explanation: Since score (85) is between 80-89, Grade B is assigned.`;
+        break;
+        
+      case 'loops':
+        output = `For loop output: 0 1 2 3 4\nWhile loop output: 0 1 2\n\n🔄 Loop types demonstrated!`;
+        break;
+        
+      case 'functions':
+        output = `add(5, 3) = 8\ngreet("Alice") = Hello, Alice!\n\n⚡ Functions promote code reuse and modularity.`;
+        break;
+        
+      case 'arrays':
+        output = `Array elements: 1 2 3 4 5\nArray size: 5 elements\nMemory address: contiguous\n\n📦 Arrays store elements sequentially in memory.`;
+        break;
+        
+      case 'oop':
+        output = `Car object created:\nBrand: Tesla\nYear: 2023\n\n🏗️ OOP allows bundling data and methods together!`;
+        break;
+        
+      case 'inheritance':
+        output = `Animal speaks: Sound\nDog speaks: Woof!\n\n🐕 Inheritance allows code reuse and polymorphism.`;
+        break;
+        
+      case 'pointers':
+        output = `Value: 42\nAddress: 0x7ffeeb7c8a4c (example)\n\n📍 Pointers store memory addresses and enable direct memory access.`;
+        break;
+        
+      case 'dynamic':
+        output = `Dynamic array created: [0, 10, 20, 30, 40]\nMemory allocated on heap using 'new[]'\nMemory freed using 'delete[]'\n\n⚠️ Always free dynamically allocated memory!`;
+        break;
+        
+      case 'stl':
+        output = `Vector: 1 2 3 4\nMap contents:\n• Alice: 25 years old\n• Bob: 30 years old\n\n📚 STL provides powerful, pre-built data structures!`;
+        break;
+        
+      default:
+        output = `✅ Example executed successfully!`;
+    }
+    
+    outputDiv.innerHTML = output.replace(/\n/g, '<br>');
+    outputDiv.classList.add('show');
+    
+    setTimeout(() => {
+      if(outputDiv.classList.contains('show')) {
+        outputDiv.classList.remove('show');
+      }
+    }, 8000);
+  }
+  
+  // C++ Playground simulation
+  function runCppPlayground() {
+    const code = document.getElementById('cpp-code').value;
+    const resultDiv = document.getElementById('cpp-result');
+    
+    // Parse and simulate C++ code execution
+    let output = [];
+    let hasMain = code.includes('main()');
+    
+    try {
+      // Simple simulation of common C++ constructs
+      if (!hasMain) {
+        output.push("⚠️ Warning: No main() function found. C++ programs need an entry point.");
+      }
+      
+      output.push("🔨 Compiling C++ code...");
+      output.push("✅ Compilation successful!");
+      output.push("\n📤 Program output:");
+      
+      // Simulate cout statements
+      const coutRegex = /cout\s*<<\s*([^;]+);/g;
+      let match;
+      let simulatedOutput = [];
+      
+      while ((match = coutRegex.exec(code)) !== null) {
+        let expr = match[1];
+        // Handle endl
+        expr = expr.replace(/<<\s*endl/g, '');
+        // Remove quotes and evaluate simple expressions
+        expr = expr.replace(/["']/g, '');
+        
+        // Handle variables and simple arithmetic
+        if (expr.includes('+') && !expr.includes('"')) {
+          const numbers = expr.match(/\d+/g);
+          if (numbers && numbers.length >= 2) {
+            const sum = numbers.reduce((a,b) => parseInt(a) + parseInt(b), 0);
+            simulatedOutput.push(sum);
+          } else {
+            simulatedOutput.push(expr.trim());
+          }
+        } else if (expr.includes('"')) {
+          // String literals
+          const stringMatch = expr.match(/["']([^"']*)["']/);
+          if (stringMatch) simulatedOutput.push(stringMatch[1]);
+        } else {
+          simulatedOutput.push(expr.trim());
+        }
+      }
+      
+      // Simulate loops
+      if (code.includes('for') && code.includes('i++')) {
+        const loopMatch = code.match(/for\s*\([^;]*;\s*([^;]+);[^)]*\)/);
+        if (loopMatch) {
+          const condition = loopMatch[1];
+          const maxMatch = condition.match(/<\s*(\d+)/);
+          if (maxMatch) {
+            const max = parseInt(maxMatch[1]);
+            for (let i = 0; i < max && i < 20; i++) {
+              if (!simulatedOutput.includes(i.toString())) {
+                simulatedOutput.push(i);
+              }
+            }
+          }
+        }
+      }
+      
+      if (simulatedOutput.length > 0) {
+        output.push(simulatedOutput.join(' '));
+      } else {
+        output.push("(No output statements found. Add 'cout << ...' to print)");
+      }
+      
+      output.push("\n✅ Program finished with exit code 0");
+      
+    } catch(error) {
+      output.push(`❌ Compilation Error: ${error.message}`);
+    }
+    
+    resultDiv.innerHTML = output.join('\n').replace(/\n/g, '<br>');
+  }
+  
+  function clearCppPlayground() {
+    document.getElementById('cpp-result').innerHTML = 'Ready to run your C++ code!';
+    document.getElementById('cpp-code').value = `#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    // Try your own C++ code!
+    cout << "Welcome to C++ Playground!" << endl;
+    
+    // Test variables
+    int x = 10;
+    int y = 20;
+    cout << "Sum: " << x + y << endl;
+    
+    // Test loop
+    for(int i = 1; i <= 5; i++) {
+        cout << i << " ";
+    }
+    cout << endl;
+    
+    return 0;
+}`;
+  }
+  
+  // Add console welcome message
+  console.log("%c🚀 C++ Learning Hub Loaded! Start your C++ journey!", "color: #00bfa5; font-size: 16px; font-weight: bold;");
+</script>
+    <p style="margin-top:20px;"><a class="btn" href="lerncode.html">← Back</a></p>
+</body>
+</html>

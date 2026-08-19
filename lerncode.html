@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn code</title>
+<link href="u.css" rel="stylesheet">
+</head>
+<body class="darkmode">
+  <buttton id="theme-switch">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+  </buttton><br>
+
+<nav>
+  <a class="nav-logo" href="#"><span>&lt;</span>Learn code with me<span>/&gt;</span></a>
+  <ul class="nav-links">
+    <li><a href="resume.html">about me</a></li>
+    <li><a href="#lessons">Lessons</a></li>
+    <li><a href="#cheatsheet">Cheatsheet</a></li>
+    <li><a href="login.html">Sign in</a></li>
+    <li><a href="QRcode.html">Support me</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Beginner friendly</div>
+  <h1>Learn <em>code with me</em> from scratch</h1>
+  <p>Master the building blocks of every website. Interactive lessons, live code editor, and quizzes.</p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="@binphanhapich" target="_blank">telegram</a>
+    <a class="btn btn-primary" href="#lessons">Start learning</a>
+    <a class="btn btn-ghost" href="#cheatsheet">Cheatsheet</a>
+    <a class="btn btn-ghost" href="lerncss.html">css</a>
+    <a class="btn btn-ghost" href="learnjavascript.html">JavaScript</a>
+    <a class="btn btn-ghost" href="learnpython.html">Python</a>
+    <a class="btn btn-ghost" href="lernc++.html">C++</a>
+  </div>
+</section>
+
+<div class="progress-section">
+  <div class="progress-bar-wrap">
+    <span class="progress-label">Your progress</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+    <span class="progress-count" id="prog-count">0 / 6 lessons</span>
+  </div>
+</div>
+
+<div class="main" id="lessons">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Lessons</div>
+    <button class="sidebar-item active" data-lesson="0" onclick="goto(0)"><span class="sidebar-dot"></span>1. What is HTML?</button>
+    <button class="sidebar-item" data-lesson="1" onclick="goto(1)"><span class="sidebar-dot"></span>2. Headings</button>
+    <button class="sidebar-item" data-lesson="2" onclick="goto(2)"><span class="sidebar-dot"></span>3. Paragraphs & text</button>
+    <button class="sidebar-item" data-lesson="3" onclick="goto(3)"><span class="sidebar-dot"></span>4. Links</button>
+    <button class="sidebar-item" data-lesson="4" onclick="goto(4)"><span class="sidebar-dot"></span>5. Lists</button>
+    <button class="sidebar-item" data-lesson="5" onclick="goto(5)"><span class="sidebar-dot"></span>6. Images</button>
+  </aside>
+
+  <!-- LESSONS -->
+  <div>
+
+    <!-- LESSON 0 -->
+    <div class="lesson-panel active" id="lp-0">
+      <div class="lesson-header">
+        <div class="lesson-num">Lesson 1</div>
+        <h2>What is HTML?</h2>
+        <p>HTML is the skeleton of every webpage. It stands for HyperText Markup Language.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">The concept</div>
+        <div class="concept">
+          HTML uses <code>&lt;tags&gt;</code> to tell the browser what each piece of content is.
+          A tag opens with <code>&lt;tagname&gt;</code> and closes with <code>&lt;/tagname&gt;</code>.
+          Everything between them is the content.
+          <br><br>
+          Think of tags like labels: "this is a heading", "this is a paragraph", "this is a link".
+        </div>
+      </div>
+      <div class="code-block"><span class="t-com">&lt;!-- A basic HTML page --&gt;</span>
+<span class="t-tag">&lt;html&gt;</span>
+  <span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span><span class="t-txt">My First Page</span><span class="t-tag">&lt;/title&gt;</span>
+  <span class="t-tag">&lt;/head&gt;</span>
+  <span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span><span class="t-txt">Hello, World!</span><span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span><span class="t-txt">This is my first webpage.</span><span class="t-tag">&lt;/p&gt;</span>
+  <span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span></div>
+      <div class="hint"><span class="hint-icon">&#9997;</span><span>Try editing the code below. Change "Hello, World!" to your own name and watch the preview update instantly.</span></div>
+      <div class="card">
+        <div class="card-title">Live editor</div>
+        <div class="editor-grid">
+          <div class="editor-pane"><label>HTML code</label><textarea class="code-input" id="ed-0" oninput="renderPreview(0)">&lt;h1&gt;Hello, World!&lt;/h1&gt;
+&lt;p&gt;This is my first webpage.&lt;/p&gt;</textarea></div>
+          <div class="editor-pane"><label>Preview</label><div class="preview-frame" id="pv-0"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quick quiz</div>
+        <div class="quiz-q">What does HTML stand for?</div>
+        <div class="quiz-options" id="quiz-0">
+          <button class="quiz-opt" onclick="answer(0,0,false)">Hyperlink Transfer Markup Language</button>
+          <button class="quiz-opt" onclick="answer(0,1,true)">HyperText Markup Language</button>
+          <button class="quiz-opt" onclick="answer(0,2,false)">High-Tech Modern Language</button>
+        </div>
+        <div class="quiz-feedback" id="qf-0"></div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn btn-primary" onclick="next(0)">Next lesson &rarr;</button>
+      </div>
+    </div>
+
+    <!-- LESSON 1 -->
+    <div class="lesson-panel" id="lp-1">
+      <div class="lesson-header">
+        <div class="lesson-num">Lesson 2</div>
+        <h2>Headings</h2>
+        <p>HTML has 6 heading levels to organise your content by importance.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">The concept</div>
+        <div class="concept">
+          Use <code>&lt;h1&gt;</code> for the main title — only one per page. Use <code>&lt;h2&gt;</code>
+          through <code>&lt;h6&gt;</code> for sections and sub-sections. The number tells the
+          browser how important the heading is; h1 is biggest, h6 is smallest.
+        </div>
+      </div>
+      <div class="code-block"><span class="t-tag">&lt;h1&gt;</span><span class="t-txt">Page title (biggest)</span><span class="t-tag">&lt;/h1&gt;</span>
+<span class="t-tag">&lt;h2&gt;</span><span class="t-txt">Section heading</span><span class="t-tag">&lt;/h2&gt;</span>
+<span class="t-tag">&lt;h3&gt;</span><span class="t-txt">Sub-section</span><span class="t-tag">&lt;/h3&gt;</span>
+<span class="t-tag">&lt;h4&gt;</span><span class="t-txt">Smaller heading</span><span class="t-tag">&lt;/h4&gt;</span>
+<span class="t-tag">&lt;h5&gt;</span><span class="t-txt">Even smaller</span><span class="t-tag">&lt;/h5&gt;</span>
+<span class="t-tag">&lt;h6&gt;</span><span class="t-txt">Smallest heading</span><span class="t-tag">&lt;/h6&gt;</span></div>
+      <div class="hint"><span class="hint-icon">&#9997;</span><span>Change h1 to h4 in the editor below. Notice how the size changes.</span></div>
+      <div class="card">
+        <div class="card-title">Live editor</div>
+        <div class="editor-grid">
+          <div class="editor-pane"><label>HTML code</label><textarea class="code-input" id="ed-1" oninput="renderPreview(1)">&lt;h1&gt;My Blog&lt;/h1&gt;
+&lt;h2&gt;Latest posts&lt;/h2&gt;
+&lt;h3&gt;How to learn HTML&lt;/h3&gt;
+&lt;p&gt;A great topic for beginners!&lt;/p&gt;</textarea></div>
+          <div class="editor-pane"><label>Preview</label><div class="preview-frame" id="pv-1"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quick quiz</div>
+        <div class="quiz-q">Which tag creates the largest heading?</div>
+        <div class="quiz-options" id="quiz-1">
+          <button class="quiz-opt" onclick="answer(1,0,false)">&lt;h6&gt;</button>
+          <button class="quiz-opt" onclick="answer(1,1,false)">&lt;heading&gt;</button>
+          <button class="quiz-opt" onclick="answer(1,2,true)">&lt;h1&gt;</button>
+        </div>
+        <div class="quiz-feedback" id="qf-1"></div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn btn-ghost" onclick="goto(0)">&larr; Back</button>
+        <button class="btn btn-primary" onclick="next(1)">Next lesson &rarr;</button>
+      </div>
+    </div>
+
+    <!-- LESSON 2 -->
+    <div class="lesson-panel" id="lp-2">
+      <div class="lesson-header">
+        <div class="lesson-num">Lesson 3</div>
+        <h2>Paragraphs & text</h2>
+        <p>Learn how to add body text and make words bold or italic.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">The concept</div>
+        <div class="concept">
+          Wrap body text in <code>&lt;p&gt;</code> (paragraph). To make text
+          <strong>bold</strong>, use <code>&lt;strong&gt;</code>. For <em>italic</em>, use
+          <code>&lt;em&gt;</code>. You can use these inside any paragraph.
+        </div>
+      </div>
+      <div class="code-block"><span class="t-tag">&lt;p&gt;</span><span class="t-txt">This is a normal paragraph.</span><span class="t-tag">&lt;/p&gt;</span>
+
+<span class="t-tag">&lt;p&gt;</span><span class="t-txt">This word is </span><span class="t-tag">&lt;strong&gt;</span><span class="t-txt">bold</span><span class="t-tag">&lt;/strong&gt;</span><span class="t-txt">.</span><span class="t-tag">&lt;/p&gt;</span>
+
+<span class="t-tag">&lt;p&gt;</span><span class="t-txt">This word is </span><span class="t-tag">&lt;em&gt;</span><span class="t-txt">italic</span><span class="t-tag">&lt;/em&gt;</span><span class="t-txt">.</span><span class="t-tag">&lt;/p&gt;</span></div>
+      <div class="hint"><span class="hint-icon">&#9997;</span><span>Wrap your favourite word in &lt;strong&gt; tags to make it bold.</span></div>
+      <div class="card">
+        <div class="card-title">Live editor</div>
+        <div class="editor-grid">
+          <div class="editor-pane"><label>HTML code</label><textarea class="code-input" id="ed-2" oninput="renderPreview(2)">&lt;p&gt;HTML is &lt;strong&gt;amazing&lt;/strong&gt;!&lt;/p&gt;
+&lt;p&gt;Learning it is &lt;em&gt;easier than you think&lt;/em&gt;.&lt;/p&gt;</textarea></div>
+          <div class="editor-pane"><label>Preview</label><div class="preview-frame" id="pv-2"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quick quiz</div>
+        <div class="quiz-q">Which tag makes text italic?</div>
+        <div class="quiz-options" id="quiz-2">
+          <button class="quiz-opt" onclick="answer(2,0,false)">&lt;bold&gt;</button>
+          <button class="quiz-opt" onclick="answer(2,1,true)">&lt;em&gt;</button>
+          <button class="quiz-opt" onclick="answer(2,2,false)">&lt;italic&gt;</button>
+        </div>
+        <div class="quiz-feedback" id="qf-2"></div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn btn-ghost" onclick="goto(1)">&larr; Back</button>
+        <button class="btn btn-primary" onclick="next(2)">Next lesson &rarr;</button>
+      </div>
+    </div>
+
+    <!-- LESSON 3 -->
+    <div class="lesson-panel" id="lp-3">
+      <div class="lesson-header">
+        <div class="lesson-num">Lesson 4</div>
+        <h2>Links</h2>
+        <p>Links connect pages together — they're the foundation of the web.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">The concept</div>
+        <div class="concept">
+          Use the <code>&lt;a&gt;</code> tag to create a link. The <code>href</code> attribute
+          holds the URL. The text between the tags is what the user clicks.
+          Add <code>target="_blank"</code> to open in a new tab.
+        </div>
+      </div>
+      <div class="code-block"><span class="t-com">&lt;!-- Basic link --&gt;</span>
+<span class="t-tag">&lt;a</span> <span class="t-attr">href</span>=<span class="t-val">"https://example.com"</span><span class="t-tag">&gt;</span><span class="t-txt">Visit Example</span><span class="t-tag">&lt;/a&gt;</span>
+
+<span class="t-com">&lt;!-- Opens in a new tab --&gt;</span>
+<span class="t-tag">&lt;a</span> <span class="t-attr">href</span>=<span class="t-val">"https://example.com"</span> <span class="t-attr">target</span>=<span class="t-val">"_blank"</span><span class="t-tag">&gt;</span>
+  <span class="t-txt">Open in new tab</span>
+<span class="t-tag">&lt;/a&gt;</span></div>
+      <div class="hint"><span class="hint-icon">&#9997;</span><span>Change the href to "https://www.wikipedia.org" and update the link text.</span></div>
+      <div class="card">
+        <div class="card-title">Live editor</div>
+        <div class="editor-grid">
+          <div class="editor-pane"><label>HTML code</label><textarea class="code-input" id="ed-3" oninput="renderPreview(3)">&lt;p&gt;My favourite website:&lt;/p&gt;
+&lt;a href="https://example.com"&gt;Go to Example&lt;/a&gt;</textarea></div>
+          <div class="editor-pane"><label>Preview</label><div class="preview-frame" id="pv-3"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quick quiz</div>
+        <div class="quiz-q">What attribute holds the link address in an &lt;a&gt; tag?</div>
+        <div class="quiz-options" id="quiz-3">
+          <button class="quiz-opt" onclick="answer(3,0,false)">src</button>
+          <button class="quiz-opt" onclick="answer(3,1,false)">url</button>
+          <button class="quiz-opt" onclick="answer(3,2,true)">href</button>
+        </div>
+        <div class="quiz-feedback" id="qf-3"></div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn btn-ghost" onclick="goto(2)">&larr; Back</button>
+        <button class="btn btn-primary" onclick="next(3)">Next lesson &rarr;</button>
+      </div>
+    </div>
+
+    <!-- LESSON 4 -->
+    <div class="lesson-panel" id="lp-4">
+      <div class="lesson-header">
+        <div class="lesson-num">Lesson 5</div>
+        <h2>Lists</h2>
+        <p>Organise items with bullet lists or numbered lists.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">The concept</div>
+        <div class="concept">
+          <code>&lt;ul&gt;</code> is an <strong>unordered</strong> (bullet) list.
+          <code>&lt;ol&gt;</code> is an <strong>ordered</strong> (numbered) list.
+          Each item goes inside <code>&lt;li&gt;</code> tags. You can nest lists inside lists.
+        </div>
+      </div>
+      <div class="code-block"><span class="t-com">&lt;!-- Bullet list --&gt;</span>
+<span class="t-tag">&lt;ul&gt;</span>
+  <span class="t-tag">&lt;li&gt;</span><span class="t-txt">HTML</span><span class="t-tag">&lt;/li&gt;</span>
+  <span class="t-tag">&lt;li&gt;</span><span class="t-txt">CSS</span><span class="t-tag">&lt;/li&gt;</span>
+  <span class="t-tag">&lt;li&gt;</span><span class="t-txt">JavaScript</span><span class="t-tag">&lt;/li&gt;</span>
+<span class="t-tag">&lt;/ul&gt;</span>
+
+<span class="t-com">&lt;!-- Numbered list --&gt;</span>
+<span class="t-tag">&lt;ol&gt;</span>
+  <span class="t-tag">&lt;li&gt;</span><span class="t-txt">Open editor</span><span class="t-tag">&lt;/li&gt;</span>
+  <span class="t-tag">&lt;li&gt;</span><span class="t-txt">Write HTML</span><span class="t-tag">&lt;/li&gt;</span>
+  <span class="t-tag">&lt;li&gt;</span><span class="t-txt">See preview</span><span class="t-tag">&lt;/li&gt;</span>
+<span class="t-tag">&lt;/ol&gt;</span></div>
+      <div class="hint"><span class="hint-icon">&#9997;</span><span>Change &lt;ul&gt; to &lt;ol&gt; to switch from bullets to numbers.</span></div>
+      <div class="card">
+        <div class="card-title">Live editor</div>
+        <div class="editor-grid">
+          <div class="editor-pane"><label>HTML code</label><textarea class="code-input" id="ed-4" oninput="renderPreview(4)">&lt;h3&gt;Things I like&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;Coding&lt;/li&gt;
+  &lt;li&gt;Music&lt;/li&gt;
+  &lt;li&gt;Reading&lt;/li&gt;
+&lt;/ul&gt;</textarea></div>
+          <div class="editor-pane"><label>Preview</label><div class="preview-frame" id="pv-4"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quick quiz</div>
+        <div class="quiz-q">Which tag creates a numbered list?</div>
+        <div class="quiz-options" id="quiz-4">
+          <button class="quiz-opt" onclick="answer(4,0,false)">&lt;ul&gt;</button>
+          <button class="quiz-opt" onclick="answer(4,1,true)">&lt;ol&gt;</button>
+          <button class="quiz-opt" onclick="answer(4,2,false)">&lt;list&gt;</button>
+        </div>
+        <div class="quiz-feedback" id="qf-4"></div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn btn-ghost" onclick="goto(3)">&larr; Back</button>
+        <button class="btn btn-primary" onclick="next(4)">Next lesson &rarr;</button>
+      </div>
+    </div>
+
+    <!-- LESSON 5 -->
+    <div class="lesson-panel" id="lp-5">
+      <div class="lesson-header">
+        <div class="lesson-num">Lesson 6</div>
+        <h2>Images</h2>
+        <p>Add photos and graphics to your page with the img tag.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">The concept</div>
+        <div class="concept">
+          The <code>&lt;img&gt;</code> tag is self-closing — it has no closing tag. The
+          <code>src</code> attribute is the image URL, and <code>alt</code> is a text
+          description for accessibility. Use <code>width</code> and <code>height</code> to
+          control size.
+        </div>
+      </div>
+      <div class="code-block"><span class="t-tag">&lt;img</span>
+  <span class="t-attr">src</span>=<span class="t-val">"https://picsum.photos/300/180"</span>
+  <span class="t-attr">alt</span>=<span class="t-val">"A random photo"</span>
+  <span class="t-attr">width</span>=<span class="t-val">"300"</span>
+<span class="t-tag">&gt;</span></div>
+      <div class="hint"><span class="hint-icon">&#9997;</span><span>Change the width to 150 or 400 to resize the image. Try changing the numbers in the src URL too!</span></div>
+      <div class="card">
+        <div class="card-title">Live editor</div>
+        <div class="editor-grid">
+          <div class="editor-pane"><label>HTML code</label><textarea class="code-input" id="ed-5" oninput="renderPreview(5)">&lt;img src="https://picsum.photos/250/140" alt="Photo" width="250"&gt;
+&lt;p&gt;A beautiful photo!&lt;/p&gt;</textarea></div>
+          <div class="editor-pane"><label>Preview</label><div class="preview-frame" id="pv-5"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quick quiz</div>
+        <div class="quiz-q">Which attribute holds the image URL in an &lt;img&gt; tag?</div>
+        <div class="quiz-options" id="quiz-5">
+          <button class="quiz-opt" onclick="answer(5,0,true)">src</button>
+          <button class="quiz-opt" onclick="answer(5,1,false)">href</button>
+          <button class="quiz-opt" onclick="answer(5,2,false)">link</button>
+        </div>
+        <div class="quiz-feedback" id="qf-5"></div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn btn-ghost" onclick="goto(4)">&larr; Back</button>
+        <button class="btn btn-primary" onclick="markComplete()">&#10003; Complete course!</button>
+      </div>
+    </div>
+
+  </div><!-- end lessons -->
+</div><!-- end main -->
+
+<!-- CHEATSHEET -->
+<section style="position:relative;z-index:1;max-width:1100px;margin:0 auto 6rem;padding:0 2rem" id="cheatsheet">
+  <h2 style="font-size:1.6rem;font-weight:800;letter-spacing:-1px;margin-bottom:.4rem">HTML Cheatsheet</h2>
+  <p style="color:var(--muted);font-size:15px;margin-bottom:1.5rem">Quick reference for all the tags you've learned.</p>
+  <div class="cheat-grid">
+    <div class="cheat-card"><div class="cheat-tag">&lt;h1&gt; – &lt;h6&gt;</div><div class="cheat-desc">Headings, h1 largest</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;p&gt;</div><div class="cheat-desc">Paragraph of text</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;strong&gt;</div><div class="cheat-desc">Bold text</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;em&gt;</div><div class="cheat-desc">Italic text</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;a href=""&gt;</div><div class="cheat-desc">Hyperlink</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;ul&gt; &lt;li&gt;</div><div class="cheat-desc">Bullet list</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;ol&gt; &lt;li&gt;</div><div class="cheat-desc">Numbered list</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;img src="" alt=""&gt;</div><div class="cheat-desc">Image</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;div&gt;</div><div class="cheat-desc">Container / grouping</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;!-- --&gt;</div><div class="cheat-desc">Comment (not shown)</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;br&gt;</div><div class="cheat-desc">Line break</div></div>
+    <div class="cheat-card"><div class="cheat-tag">&lt;hr&gt;</div><div class="cheat-desc">Horizontal rule</div></div>
+   
+  </div>
+   <p style="margin-top:20px;"><a class="btn" href="https://code.visualstudio.com/thank-you?dv=win64user">Download Visual Studio Code</a></p>
+  <p><a class="btn" href="https://sourceforge.net/projects/orwelldevcpp/files/latest/download">Download C++ IDE</a></p>
+</section>
+<script src="lerncode.js"></script>
+</body>
+</html>

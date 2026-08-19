@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Sign In | Modern Access</title>
+  <!-- Google Fonts for clean typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f0f4ff 0%, #e6edfc 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    /* subtle animated background decoration */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.08) 0%, rgba(168, 85, 247, 0.05) 70%);
+      z-index: 0;
+      animation: slowShift 18s infinite alternate;
+    }
+
+    @keyframes slowShift {
+      0% { transform: translate(0%, 0%) rotate(0deg); }
+      100% { transform: translate(2%, 3%) rotate(1deg); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 8px 18px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 460px;
+      padding: 2rem 2rem 2.4rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* header */
+    .logo-area {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .logo-icon {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.3);
+    }
+    .logo-icon i {
+      font-size: 2rem;
+      color: white;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #1e1f2c, #2d2f44);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.25rem;
+    }
+    .welcome-text {
+      color: #5b6e8c;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    /* form */
+    .input-group {
+      margin-bottom: 1.3rem;
+      position: relative;
+    }
+    .input-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1e293b;
+      letter-spacing: -0.2px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 0.9rem 1rem 0.9rem 2.8rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1.2rem;
+      background: #ffffff;
+      transition: all 0.2s;
+      font-family: 'Inter', monospace;
+      outline: none;
+      color: #0f172a;
+    }
+    .input-field:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      top: 2.65rem;
+      color: #94a3b8;
+      font-size: 1.1rem;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+    .input-group:focus-within .input-icon {
+      color: #4f46e5;
+    }
+    /* password eye toggle */
+    .toggle-pwd {
+      position: absolute;
+      right: 1rem;
+      top: 2.65rem;
+      cursor: pointer;
+      color: #94a3b8;
+      font-size: 1rem;
+      transition: color 0.2s;
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+    .toggle-pwd:hover {
+      color: #4f46e5;
+    }
+
+    /* options row */
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.2rem 0 1.5rem;
+      font-size: 0.85rem;
+    }
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      color: #334155;
+      font-weight: 500;
+    }
+    .checkbox-wrapper input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: #4f46e5;
+      cursor: pointer;
+    }
+    .forgot-link {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .forgot-link:hover {
+      color: #6d28d9;
+      text-decoration: underline;
+    }
+
+    /* sign in button */
+    .signin-btn {
+      background: linear-gradient(100deg, #4f46e5, #7c3aed);
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s;
+      box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.5);
+      margin-bottom: 1.5rem;
+    }
+    .signin-btn i {
+      font-size: 1rem;
+    }
+    .signin-btn:hover {
+      background: linear-gradient(100deg, #4338ca, #6d28d9);
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px -5px #4f46e5;
+    }
+    .signin-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* error & success message */
+    .message-area {
+      background: #fef2f2;
+      border-left: 4px solid #f87171;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #b91c1c;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .message-area i {
+      font-size: 1rem;
+    }
+    .message-area.success {
+      background: #ecfdf5;
+      border-left-color: #10b981;
+      color: #065f46;
+      display: flex;
+    }
+    .message-area.error {
+      display: flex;
+      background: #fef2f2;
+      border-left-color: #f87171;
+      color: #b91c1c;
+    }
+
+    /* signup redirect */
+    .signup-redirect {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #475569;
+      margin-top: 0.5rem;
+    }
+    .signup-redirect a {
+      color: #4f46e5;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .signup-redirect a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: none;
+      border-top: 1px solid #e9edf2;
+    }
+
+    .demo-hint {
+      font-size: 0.7rem;
+      text-align: center;
+      margin-top: 1.2rem;
+      color: #7c8ba0;
+      background: #f8fafc;
+      display: inline-block;
+      width: 100%;
+      border-radius: 40px;
+      padding: 0.5rem;
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo-area">
+    <div class="logo-icon">
+      <i class="fas fa-lock"></i>
+    </div>
+    <h1>Welcome back</h1>
+    <div class="welcome-text">Sign in to your account</div>
+  </div>
+
+  <!-- dynamic message container -->
+  <div id="formMessage" class="message-area">
+    <i class="fas fa-circle-info"></i>
+    <span id="messageText">Please fill in your credentials</span>
+  </div>
+
+  <form id="signinForm" action="#" method="post" novalidate>
+    <!-- email / username field -->
+    <div class="input-group">
+      <label class="input-label" for="email">Email address</label>
+      <i class="fas fa-envelope input-icon"></i>
+      <input type="email" id="email" class="input-field" placeholder="hello@example.com" autocomplete="email" value="">
+      <div style="font-size: 0.7rem; color: #ef4444; margin-top: 0.3rem; margin-left: 0.8rem; display: none;" id="emailError">Valid email required</div>
+    </div>
+
+    <!-- password field with toggle -->
+    <div class="input-group">
+      <label class="input-label" for="password">Password</label>
+      <i class="fas fa-key input-icon"></i>
+      <input type="password" id="password" class="input-field" placeholder="••••••••" autocomplete="current-password">
+      <button type="button" class="toggle-pwd" id="togglePasswordBtn" aria-label="Show password">
+        <i class="far fa-eye-slash" id="eyeIcon"></i>
+      </button>
+      <div style="font-size: 0.7rem; color: #ef4444; margin-top: 0.3rem; margin-left: 0.8rem; display: none;" id="passwordError">Password must be at least 4 characters</div>
+    </div>
+
+    <!-- remember & forgot -->
+    <div class="options-row">
+      <label class="checkbox-wrapper">
+        <input type="checkbox" id="rememberMe"> <span>Remember me</span>
+      </label>
+      <a href="#" class="forgot-link" id="forgotPasswordLink">Forgot password?</a>
+    </div>
+
+    <!-- sign in button -->
+    <button type="submit" class="signin-btn" id="signInButton">
+      <i class="fas fa-arrow-right-to-bracket"></i> Sign in
+    </button>
+
+    <div class="signup-redirect">
+      Don't have an account? <a href="#" id="createAccountLink">Create account</a>
+    </div>
+    <hr />
+    <div class="demo-hint">
+      <i class="fas fa-flask"></i> Demo: use any email + password (min 4 chars)
+    </div>
+  </form>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const emailErrorDiv = document.getElementById('emailError');
+    const passwordErrorDiv = document.getElementById('passwordError');
+    const messageContainer = document.getElementById('formMessage');
+    const messageTextSpan = document.getElementById('messageText');
+    const signinForm = document.getElementById('signinForm');
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const rememberCheckbox = document.getElementById('rememberMe');
+    const forgotLink = document.getElementById('forgotPasswordLink');
+    const createAccountLink = document.getElementById('createAccountLink');
+
+    // Helper to show message (error / success)
+    function showMessage(type, text) {
+      messageContainer.classList.remove('success', 'error');
+      if (type === 'success') {
+        messageContainer.classList.add('success');
+        messageTextSpan.innerText = text;
+      } else if (type === 'error') {
+        messageContainer.classList.add('error');
+        messageTextSpan.innerText = text;
+      } else {
+        // hide message? but we keep visible but default neutral style
+        messageContainer.classList.remove('success', 'error');
+        messageTextSpan.innerText = text;
+        // to not display red/green background we keep base but add subtle style? but fine.
+        // We'll keep default but ensure it's visible? Actually we set display flex for both success/error.
+        // For neutral we set background as light greyish?
+        messageContainer.style.background = "#f1f5f9";
+        messageContainer.style.borderLeftColor = "#94a3b8";
+        messageContainer.style.color = "#1e293b";
+        messageTextSpan.innerText = text;
+        messageContainer.classList.remove('success', 'error');
+        messageContainer.style.display = 'flex';
+        return;
+      }
+      messageContainer.style.background = "";
+      messageContainer.style.borderLeftColor = "";
+      messageContainer.style.color = "";
+      messageContainer.style.display = 'flex';
+    }
+
+    function hideMessage() {
+      messageContainer.style.display = 'none';
+    }
+
+    // inline validation: email and password
+    function validateEmail(email) {
+      const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+      if (!email.trim()) return false;
+      return emailRegex.test(email);
+    }
+
+    function validatePassword(password) {
+      return password && password.trim().length >= 4;
+    }
+
+    function clearFieldErrors() {
+      emailErrorDiv.style.display = 'none';
+      passwordErrorDiv.style.display = 'none';
+      emailInput.style.borderColor = '';
+      passwordInput.style.borderColor = '';
+    }
+
+    function setFieldError(field, errorDiv, isValid, errorMsg) {
+      if (!isValid) {
+        errorDiv.innerText = errorMsg;
+        errorDiv.style.display = 'block';
+        field.style.borderColor = '#f87171';
+      } else {
+        errorDiv.style.display = 'none';
+        field.style.borderColor = '';
+      }
+    }
+
+    // main validation on submit
+    function validateForm() {
+      clearFieldErrors();
+      const email = emailInput.value;
+      const password = passwordInput.value;
+      const isEmailValid = validateEmail(email);
+      const isPasswordValid = validatePassword(password);
+      
+      setFieldError(emailInput, emailErrorDiv, isEmailValid, 'Please enter a valid email address (e.g., name@domain.com)');
+      setFieldError(passwordInput, passwordErrorDiv, isPasswordValid, 'Password must be at least 4 characters');
+      
+      return isEmailValid && isPasswordValid;
+    }
+
+    // simulate authentication (success if both fields valid)
+    function performSignIn(event) {
+      event.preventDefault();
+      
+      // reset any leftover messages
+      hideMessage();
+      const isValid = validateForm();
+      
+      if (!isValid) {
+        showMessage('error', 'Please fix the errors above before signing in.');
+        return false;
+      }
+      
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const remember = rememberCheckbox.checked;
+      
+      // Demo mock auth (no backend)
+      // just show success and store fake token or remember status
+      if (remember) {
+        // store demo preference in localStorage (just for demo to remember email)
+        localStorage.setItem('demo_remember_email', email);
+        localStorage.setItem('demo_remember_flag', 'true');
+      } else {
+        localStorage.removeItem('demo_remember_email');
+        localStorage.setItem('demo_remember_flag', 'false');
+      }
+      
+      // show success message with user email masked
+      const maskedEmail = email.substring(0, 2) + '...' + email.split('@')[0].slice(-2) + '@' + email.split('@')[1];
+      showMessage('success', `✨ Welcome back, ${maskedEmail}! Sign in successful (demo mode).`);
+      
+      // Optional: clear any error styles after success
+      clearFieldErrors();
+      
+      // you could reset form or do redirect simulation, but just keep it
+      // Also disable button briefly? no needed.
+      // For demonstration, also we could log to console.
+      console.log(`Demo sign-in | Email: ${email} | Remember: ${remember}`);
+      
+      // after 3 seconds we could reset message but better keep until next attempt.
+      // if user clicks again, it will replace.
+      return true;
+    }
+    
+    // Toggle password visibility
+    function togglePasswordVisibility() {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      if (type === 'text') {
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+      } else {
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');
+      }
+    }
+    
+    // Forgot password demo interaction
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      showMessage('info', '📧 Password reset link would be sent to your registered email (demo flow).');
+      // set temporary info style
+      messageContainer.style.background = "#eff6ff";
+      messageContainer.style.borderLeftColor = "#3b82f6";
+      messageContainer.classList.remove('success', 'error');
+      messageTextSpan.innerText = '📧 Password reset link would be sent to your registered email (demo flow).';
+      messageContainer.style.display = 'flex';
+    }
+    
+    function handleCreateAccount(e) {
+      e.preventDefault();
+      showMessage('info', '🚀 Create account flow — in a real app you’d be redirected to registration.');
+      messageContainer.style.background = "#fefce8";
+      messageContainer.style.borderLeftColor = "#eab308";
+      messageTextSpan.innerText = '🚀 Create account flow — in a real app you’d be redirected to registration.';
+      messageContainer.classList.remove('success', 'error');
+      messageContainer.style.display = 'flex';
+    }
+    
+    // optional: load remembered email from localStorage for better UX
+    function loadRememberedEmail() {
+      const rememberFlag = localStorage.getItem('demo_remember_flag');
+      const savedEmail = localStorage.getItem('demo_remember_email');
+      if (rememberFlag === 'true' && savedEmail) {
+        emailInput.value = savedEmail;
+        rememberCheckbox.checked = true;
+        // small hint: show that email pre-filled
+        const msg = `👋 Welcome back! Email prefilled from last session.`;
+        showMessage('info', msg);
+        messageContainer.style.background = "#eef2ff";
+        messageContainer.style.borderLeftColor = "#6366f1";
+        setTimeout(() => {
+          if (messageContainer.style.display === 'flex') {
+            // auto clear after 3 seconds? optional but better to keep not intrusive.
+            setTimeout(() => {
+              if (messageContainer.innerText.includes('prefilled')) {
+                hideMessage();
+              }
+            }, 2800);
+          }
+        }, 100);
+      }
+    }
+    
+    // live validation (optional, removes red error on typing)
+    function addLiveValidation() {
+      emailInput.addEventListener('input', function() {
+        if (emailErrorDiv.style.display === 'block') {
+          const isValidNow = validateEmail(emailInput.value);
+          if (isValidNow) {
+            emailErrorDiv.style.display = 'none';
+            emailInput.style.borderColor = '';
+          } else {
+            emailErrorDiv.innerText = 'Valid email required';
+            emailErrorDiv.style.display = 'block';
+            emailInput.style.borderColor = '#f87171';
+          }
+        } else {
+          // optional: but we keep border style correction
+          if (!validateEmail(emailInput.value)) {
+            emailInput.style.borderColor = '#e2e8f0';
+          } else {
+            emailInput.style.borderColor = '';
+          }
+        }
+      });
+      
+      passwordInput.addEventListener('input', function() {
+        if (passwordErrorDiv.style.display === 'block') {
+          const isValidNow = validatePassword(passwordInput.value);
+          if (isValidNow) {
+            passwordErrorDiv.style.display = 'none';
+            passwordInput.style.borderColor = '';
+          } else {
+            passwordErrorDiv.innerText = 'Password must be at least 4 characters';
+            passwordErrorDiv.style.display = 'block';
+            passwordInput.style.borderColor = '#f87171';
+          }
+        } else {
+          if (!validatePassword(passwordInput.value) && passwordInput.value.length > 0) {
+            passwordInput.style.borderColor = '#e2e8f0';
+          }
+        }
+      });
+    }
+    
+    // handle message auto-clear on new interaction with form?
+    function clearMessageOnUserInput() {
+      const inputs = [emailInput, passwordInput];
+      inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+          if (messageContainer.style.display === 'flex' && !messageContainer.classList.contains('error')) {
+            // only hide non-error messages? keep error visible until correction?
+            if (!messageContainer.classList.contains('error')) {
+              hideMessage();
+            } else if (messageContainer.classList.contains('error')) {
+              // if error, but we still might keep, but when user starts typing we can keep? no auto clear severe errors? ok
+              // but keep visible, but we can also not clear. fine.
+            }
+          }
+        });
+      });
+      // Also on signin button hover? no needed.
+    }
+    
+    // Prevent any actual page reload
+    signinForm.addEventListener('submit', performSignIn);
+    
+    // toggle password event
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', togglePasswordVisibility);
+    }
+    
+    // links event
+    forgotLink.addEventListener('click', handleForgotPassword);
+    createAccountLink.addEventListener('click', handleCreateAccount);
+    
+    // extra: demo style for hint: the demo hint click can also simulate some demo cred?
+    // also, ensure that when "sign in" button is clicked with empty fields, message appears.
+    // Add small demo prefill helper?
+    const demoHintDiv = document.querySelector('.demo-hint');
+    if (demoHintDiv) {
+      demoHintDiv.addEventListener('click', () => {
+        // optional: fill demo credentials for testing quickly (only if fields are empty)
+        if (!emailInput.value.trim() && !passwordInput.value.trim()) {
+          emailInput.value = 'demo@webapp.com';
+          passwordInput.value = 'demo123';
+          showMessage('info', '🔧 Demo credentials filled: demo@webapp.com / demo123');
+          messageContainer.style.background = "#e6f7ff";
+          messageContainer.style.borderLeftColor = "#1890ff";
+          setTimeout(() => {
+            if (messageContainer.style.display === 'flex' && messageTextSpan.innerText.includes('Demo credentials')) {
+              setTimeout(() => hideMessage(), 2000);
+            }
+          }, 2000);
+        } else {
+          showMessage('info', '✏️ Use any email + password (min 4 chars)');
+          messageContainer.style.background = "#fff7e5";
+          setTimeout(() => {
+            if (messageContainer.style.display === 'flex' && messageTextSpan.innerText.includes('any email')) {
+              setTimeout(() => hideMessage(), 1800);
+            }
+          }, 1800);
+        }
+      });
+    }
+    
+    // load remembered email on startup
+    loadRememberedEmail();
+    addLiveValidation();
+    clearMessageOnUserInput();
+    
+    // initially hide message container but we show friendly note if no prefilled?
+    if (!localStorage.getItem('demo_remember_flag') || localStorage.getItem('demo_remember_flag') !== 'true') {
+      setTimeout(() => {
+        if (!emailInput.value) {
+          showMessage('info', '👋 Welcome! Enter your email and password to sign in (demo mode).');
+          messageContainer.style.background = "#f1f5f9";
+          messageContainer.style.borderLeftColor = "#64748b";
+          setTimeout(() => {
+            if (messageContainer.style.display === 'flex' && messageTextSpan.innerText.includes('Welcome!')) {
+              hideMessage();
+            }
+          }, 3500);
+        }
+      }, 300);
+    } else {
+      // slight delay to show welcome back message already displayed via loadRememberedEmail
+    }
+  })();
+</script>
+</body>
+</html>

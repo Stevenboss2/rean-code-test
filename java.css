@@ -1,0 +1,229 @@
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f7b42c 0%, #fc575e 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+      padding: 30px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    /* Grid layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      color: #fc575e;
+      margin-bottom: 15px;
+      border-bottom: 3px solid #f7b42c;
+      padding-bottom: 10px;
+    }
+
+    .card h3 {
+      color: #f7b42c;
+      margin: 15px 0 10px 0;
+    }
+
+    .code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 15px;
+      border-radius: 10px;
+      font-family: 'Courier New', 'Fira Code', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 15px 0;
+      line-height: 1.6;
+    }
+
+    .code-block .keyword { color: #569cd6; }
+    .code-block .function { color: #dcdcaa; }
+    .code-block .string { color: #ce9178; }
+    .code-block .number { color: #b5cea8; }
+    .code-block .comment { color: #6a9955; }
+
+    .run-btn {
+      background: linear-gradient(135deg, #f7b42c, #fc575e);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-right: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .run-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(252, 87, 94, 0.3);
+    }
+    .btn{
+    display:inline-block;
+    background:var(--accent);
+    color: #fff;
+    padding:10px 16px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    box-shadow:0 4px 10px rgba(102,62,46,0.12);
+}
+   
+
+    .output {
+      background: #f5f5f5;
+      border-left: 4px solid #f7b42c;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      display: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .output.show {
+      display: block;
+    }
+
+    /* Challenge section */
+    .challenge-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .challenge-card h2, .challenge-card h3 {
+      color: white;
+      border-bottom-color: rgba(255,255,255,0.3);
+    }
+
+    .challenge-card .code-block {
+      background: #2d2d2d;
+    }
+
+    /* Interactive Playground */
+    .playground {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-top: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .playground h2 {
+      color: #fc575e;
+      margin-bottom: 15px;
+    }
+
+    .playground-editor {
+      background: #1e1e1e;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .playground textarea {
+      width: 100%;
+      background: #2d2d2d;
+      color: #d4d4d4;
+      border: none;
+      padding: 15px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      border-radius: 8px;
+      resize: vertical;
+      min-height: 200px;
+    }
+
+    .playground textarea:focus {
+      outline: 2px solid #f7b42c;
+    }
+
+    .playground-output {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      font-family: 'Courier New', monospace;
+      min-height: 100px;
+      white-space: pre-wrap;
+    }
+
+    /* Quick tips */
+    .tips {
+      background: #fff3e0;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 25px;
+    }
+
+    .tips h3 {
+      color: #fc575e;
+      margin-bottom: 10px;
+    }
+
+    .tips ul {
+      margin-left: 20px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  

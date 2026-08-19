@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Binphanhapich - Resume</title>
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #5b6472;
+    --accent: #2f6f5e;
+    --line: #dfe3e7;
+    --bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #eef1f0;
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: var(--ink);
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 40px auto;
+    background: var(--bg);
+    padding: 56px 60px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+  }
+
+  .role {
+    margin-top: 4px;
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .contact {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .contact span::before {
+    content: "•";
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  .contact span:first-child::before { content: ""; margin-right: 0; }
+
+  section {
+    margin-bottom: 26px;
+  }
+
+  h2 {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+  }
+
+  .summary {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .entry {
+    margin-bottom: 16px;
+  }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+
+  .entry-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .entry-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .entry-date {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  ul.bullets {
+    margin: 8px 0 0 0;
+    padding-left: 18px;
+    font-size: 13.8px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  ul.bullets li { margin-bottom: 4px; }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-pill {
+    background: #eef4f2;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; padding: 30px; }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 30px 24px; margin: 0; }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Binphanhapich</h1>
+      <div class="role">Software Engineer</div>
+      <div class="contact">
+        <span>stevenboss9900@gmail.com</span>
+        <span>Phnom Penh, Cambodia</span>
+        <span>github.com/yourusername</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p class="summary">
+        Aspiring software engineer graduating in 2026 with hands-on experience building
+        practical, self-contained applications across web and desktop platforms. Comfortable
+        working across the stack — from frontend interfaces to database-backed systems —
+        and quick to pick up new tools while turning ambiguous ideas into working software.
+      </p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Roast &amp; Ticket — Coffee Shop POS App</span>
+          <span class="entry-date">Personal Project</span>
+        </div>
+        <div class="entry-sub">Single-file web application (HTML, CSS, JavaScript)</div>
+        <ul class="bullets">
+          <li>Built a point-of-sale system for a coffee shop with live menu management and order ticketing</li>
+          <li>Implemented daily sales statistics tracking to help visualize business performance</li>
+          <li>Designed as a self-contained, single-file deliverable with a polished, themed interface</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">PPIU</span>
+          <span class="entry-date">Expected 2026</span>
+        </div>
+        <div class="entry-sub">Technology</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <span class="skill-pill">HTML</span>
+        <span class="skill-pill">CSS</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">GitHub</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

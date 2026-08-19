@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lern code with me</title>
+    <link rel="stylesheet" href="css/lern.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Learn CSS | Interactive Visual Guide</title>
+    <link rel="stylesheet" href="css/lern.css">
+</head>
+<body>
+<div class="learn-container">
+    <div class="hero">
+        <h1>🎨 Master CSS · Interactive Lab</h1>
+        <p>Select a topic → read explanation → tweak live styles → see real-time changes</p>
+    </div>
+
+    <div class="grid-teach">
+        <!-- left panel: CSS topics -->
+        <div class="theory-card">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">📚 CSS Concepts</h2>
+            <div class="topics" id="topicsList">
+                <!-- dynamic buttons injected via JS but static content for clarity - but we generate via JS to keep code manageable -->
+            </div>
+            <div style="margin-top: 1.5rem; font-size: 0.8rem; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 1rem;">
+                💡 Tip: each topic includes a live demo + editable CSS properties. Change values and watch instantly!
+            </div>
+        </div>
+
+        <!-- right panel: live demo + code editor -->
+        <div class="playground-card">
+            <div id="explanationArea" class="explanation">
+                <h3>📖 <span id="topicTitle">Select a topic</span></h3>
+                <div id="topicDesc"></div>
+                <div id="codeBlock" class="code-snippet"></div>
+            </div>
+            <div id="livePreview" class="live-preview">
+                <!-- dynamic demo content will appear here -->
+                <div class="demo-placeholder">✨ Choose a CSS topic to start playing</div>
+            </div>
+            <div class="style-editor" id="styleEditorContainer">
+                <!-- dynamic interactive controls per topic -->
+            </div>
+        </div>
+    </div>
+    <footer>
+        🧪 Interactive CSS learning — modify inputs, see CSS magic happen. Every concept is ready for your experiments.
+    </footer>
+</div>
+
+<script>
+    // ----- Define CSS Topics (rich & didactic) -----
+    const topics = [
+        {
+            id: "colors",
+            name: "🎨 Colors & Backgrounds",
+            icon: "🎨",
+            description: "CSS offers named colors, HEX, RGB, HSL, and gradients. Background properties bring elements to life.",
+            codeExample: `.demo-element {
+  background: linear-gradient(135deg, #3b82f6, #a855f7);
+  color: white;
+  border-radius: 20px;
+}`,
+            defaultDemoHTML: `<div class="color-card" id="dynamicDemoElem">🌈 COLOR ME</div>`,
+            controls: [
+                { type: "color", label: "Background color", prop: "background", defaultVal: "#f97316", targetSelector: "#dynamicDemoElem", cssProp: "background" },
+                { type: "select", label: "Border radius", prop: "borderRadius", options: ["0px", "12px", "24px", "50%"], defaultVal: "20px", targetSelector: "#dynamicDemoElem", cssProp: "borderRadius" },
+                { type: "text", label: "Custom background (CSS)", prop: "customBg", placeholder: "linear-gradient(90deg, gold, tomato)", defaultVal: "", targetSelector: "#dynamicDemoElem", cssProp: "background", note: "overrides color picker" }
+            ],
+            customStyleFn: (values, baseElem) => {
+                if(values.customBg && values.customBg.trim() !== "") {
+                    baseElem.style.background = values.customBg;
+                } else {
+                    baseElem.style.background = values.background || "#f97316";
+                }
+                baseElem.style.borderRadius = values.borderRadius || "20px";
+                baseElem.style.color = "white";
+                baseElem.style.display = "flex";
+                baseElem.style.alignItems = "center";
+                baseElem.style.justifyContent = "center";
+            },
+            resetDemoHTML: `<div class="color-card" id="dynamicDemoElem">🌈 COLOR ME</div>`
+        },
+        {
+            id: "flexbox",
+            name: "📦 Flexbox Layout",
+            icon: "📦",
+            description: "Flexbox creates responsive layouts. Use `justify-content`, `align-items`, `gap` and more.",
+            codeExample: `.flex-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}`,
+            defaultDemoHTML: `<div class="flex-demo" id="flexContainer" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+    <div class="flex-item">Item 1</div>
+    <div class="flex-item">Item 2</div>
+    <div class="flex-item">Item 3</div>
+    <div class="flex-item">Special</div>
+</div>`,
+            controls: [
+                { type: "select", label: "justify-content", prop: "justifyContent", options: ["flex-start", "center", "flex-end", "space-between", "space-around"], defaultVal: "center", targetSelector: "#flexContainer", cssProp: "justifyContent" },
+                { type: "select", label: "align-items", prop: "alignItems", options: ["stretch", "flex-start", "center", "flex-end"], defaultVal: "stretch", targetSelector: "#flexContainer", cssProp: "alignItems" },
+                { type: "range", label: "gap (px)", prop: "gap", min: 0, max: 40, defaultVal: 12, targetSelector: "#flexContainer", cssProp: "gap", unit: "px" },
+                { type: "checkbox", label: "flex-wrap: wrap", prop: "flexWrap", defaultVal: true, targetSelector: "#flexContainer", cssProp: "flexWrap", trueVal: "wrap", falseVal: "nowrap" }
+            ],
+            customStyleFn: (values, container) => {
+                if(!container) return;
+                container.style.justifyContent = values.justifyContent || "center";
+                container.style.alignItems = values.alignItems || "stretch";
+                container.style.gap = (values.gap || 12) + "px";
+                container.style.flexWrap = values.flexWrap ? "wrap" : "nowrap";
+                // ensure background and visibility
+                container.style.display = "flex";
+            },
+            resetDemoHTML: `<div class="flex-demo" id="flexContainer" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+    <div class="flex-item">🍎 Flex</div>
+    <div class="flex-item">🍊 Items</div>
+    <div class="flex-item">🍇 Layout</div>
+    <div class="flex-item">✨ Magic</div>
+</div>`
+        },
+        {
+            id: "grid",
+            name: "📐 CSS Grid",
+            icon: "📐",
+            description: "Grid is 2D layout system: define columns, rows, and place items easily.",
+            codeExample: `.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}`,
+            defaultDemoHTML: `<div class="grid-demo" id="gridContainer" style="display: grid; gap: 12px; grid-template-columns: repeat(3,1fr);">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+</div>`,
+            controls: [
+                { type: "select", label: "Columns template", prop: "gridCols", options: ["repeat(2, 1fr)", "repeat(3, 1fr)", "repeat(4, 1fr)", "1fr 2fr", "100px 1fr 2fr"], defaultVal: "repeat(3, 1fr)", targetSelector: "#gridContainer", cssProp: "gridTemplateColumns" },
+                { type: "range", label: "Gap (px)", prop: "gridGap", min: 0, max: 32, defaultVal: 12, targetSelector: "#gridContainer", cssProp: "gap", unit: "px" },
+                { type: "checkbox", label: "Show background pattern", prop: "bgHighlight", defaultVal: false, custom: true }
+            ],
+            customStyleFn: (values, gridEl) => {
+                if(!gridEl) return;
+                gridEl.style.gridTemplateColumns = values.gridCols || "repeat(3, 1fr)";
+                gridEl.style.gap = (values.gridGap || 12) + "px";
+                if(values.bgHighlight) {
+                    gridEl.style.background = "#d9f99d";
+                    gridEl.style.padding = "10px";
+                } else {
+                    gridEl.style.background = "#eef2ff";
+                    gridEl.style.padding = "16px";
+                }
+            },
+            resetDemoHTML: `<div class="grid-demo" id="gridContainer" style="display: grid; gap: 12px; grid-template-columns: repeat(3,1fr);">
+    <div class="grid-item">🐱 1</div><div class="grid-item">🐶 2</div><div class="grid-item">🐭 3</div>
+    <div class="grid-item">🐹 4</div><div class="grid-item">🐰 5</div>
+</div>`
+        },
+        {
+            id: "spacing",
+            name: "📏 Margin & Padding",
+            icon: "📏",
+            description: "Margin creates space OUTSIDE elements, padding creates space INSIDE. Crucial for spacing.",
+            codeExample: `.card {
+  margin: 20px;
+  padding: 16px 24px;
+  border-radius: 16px;
+}`,
+            defaultDemoHTML: `<div style="background:#e2e8f0; border-radius: 20px; padding: 8px; text-align: center;">
+    <div id="spacingDemoBox" style="background:#3b82f6; color:white; font-weight:bold; display:inline-block; border-radius: 12px;">✨ Adjust me ✨</div>
+</div>`,
+            controls: [
+                { type: "range", label: "Margin (px)", prop: "margin", min: 0, max: 48, defaultVal: 8, targetSelector: "#spacingDemoBox", cssProp: "margin", unit: "px" },
+                { type: "range", label: "Padding (px)", prop: "padding", min: 0, max: 48, defaultVal: 16, targetSelector: "#spacingDemoBox", cssProp: "padding", unit: "px" },
+                { type: "select", label: "Border radius", prop: "radius", options: ["4px","12px","24px","50%"], defaultVal: "12px", targetSelector: "#spacingDemoBox", cssProp: "borderRadius" }
+            ],
+            customStyleFn: (values, box) => {
+                if(!box) return;
+                box.style.margin = (values.margin || 8) + "px";
+                box.style.padding = (values.padding || 16) + "px";
+                box.style.borderRadius = values.radius || "12px";
+                box.style.backgroundColor = "#8b5cf6";
+                box.style.display = "inline-block";
+            },
+            resetDemoHTML: `<div style="background:#e2e8f0; border-radius: 20px; padding: 8px; text-align: center;">
+    <div id="spacingDemoBox" style="background:#8b5cf6; color:white; font-weight:bold; display:inline-block; border-radius: 12px; margin:8px; padding:16px;">Box Model</div>
+</div>`
+        }
+    ];
+
+    let currentTopicId = "colors";
+
+    // DOM elements
+    const topicsContainer = document.getElementById("topicsList");
+    const explanationTitle = document.getElementById("topicTitle");
+    const topicDescDiv = document.getElementById("topicDesc");
+    const codeBlockSpan = document.getElementById("codeBlock");
+    const livePreviewDiv = document.getElementById("livePreview");
+    const styleEditorContainer = document.getElementById("styleEditorContainer");
+
+    // Helper: render topic buttons
+    function renderTopics() {
+        topicsContainer.innerHTML = "";
+        topics.forEach(topic => {
+            const btn = document.createElement("button");
+            btn.className = `topic-btn ${currentTopicId === topic.id ? 'active' : ''}`;
+            btn.innerHTML = `<span class="topic-icon">${topic.icon}</span><span>${topic.name}</span>`;
+            btn.addEventListener("click", () => {
+                currentTopicId = topic.id;
+                renderTopics();   // refresh active style
+                loadTopic(topic.id);
+            });
+            topicsContainer.appendChild(btn);
+        });
+    }
+
+    // generate dynamic controls based on topic
+    function buildControls(topic, currentValues = null) {
+        if(!topic.controls || topic.controls.length === 0) {
+            styleEditorContainer.innerHTML = `<div class="style-editor"><em>✨ No extra controls, but you can inspect CSS above!</em></div>`;
+            return {};
+        }
+        const container = document.createElement("div");
+        container.className = "style-editor";
+        container.innerHTML = `<h4>🎛️ Live CSS tweaks</h4>`;
+        const controlsDiv = document.createElement("div");
+        controlsDiv.className = "css-control";
+        const controlState = {};
+
+        topic.controls.forEach(ctrl => {
+            const wrapper = document.createElement("div");
+            wrapper.style.display = "flex";
+            wrapper.style.alignItems = "center";
+            wrapper.style.gap = "8px";
+            wrapper.style.flexWrap = "wrap";
+            const labelSpan = document.createElement("label");
+            labelSpan.innerText = ctrl.label + ": ";
+            let inputElem;
+            if(ctrl.type === "select") {
+                inputElem = document.createElement("select");
+                ctrl.options.forEach(opt => {
+                    const option = document.createElement("option");
+                    option.value = opt;
+                    option.innerText = opt;
+                    inputElem.appendChild(option);
+                });
+                inputElem.value = currentValues?.[ctrl.prop] || ctrl.defaultVal;
+            } else if(ctrl.type === "range") {
+                inputElem = document.createElement("input");
+                inputElem.type = "range";
+                inputElem.min = ctrl.min;
+                inputElem.max = ctrl.max;
+                inputElem.value = currentValues?.[ctrl.prop] || ctrl.defaultVal;
+                const valueSpan = document.createElement("span");
+                valueSpan.style.minWidth = "35px";
+                valueSpan.innerText = inputElem.value + (ctrl.unit || "");
+                inputElem.addEventListener("input", (e) => {
+                    valueSpan.innerText = e.target.value + (ctrl.unit || "");
+                    applyTopicStyles(topic.id);
+                });
+                wrapper.appendChild(valueSpan);
+            } else if(ctrl.type === "color") {
+                inputElem = document.createElement("input");
+                inputElem.type = "color";
+                inputElem.value = currentValues?.[ctrl.prop] || ctrl.defaultVal;
+            } else if(ctrl.type === "checkbox") {
+                inputElem = document.createElement("input");
+                inputElem.type = "checkbox";
+                inputElem.checked = currentValues?.[ctrl.prop] !== undefined ? currentValues[ctrl.prop] : ctrl.defaultVal;
+            } else if(ctrl.type === "text") {
+                inputElem = document.createElement("input");
+                inputElem.type = "text";
+                inputElem.placeholder = ctrl.placeholder || "";
+                inputElem.value = currentValues?.[ctrl.prop] || ctrl.defaultVal || "";
+                inputElem.style.minWidth = "180px";
+            }
+
+            if(inputElem && !ctrl.type?.includes("range")) {
+                const eventName = (ctrl.type === "checkbox") ? "change" : "input";
+                inputElem.addEventListener(eventName, () => {
+                    applyTopicStyles(topic.id);
+                });
+            }
+            if(inputElem) {
+                controlState[ctrl.prop] = {
+                    elem: inputElem,
+                    ctrl: ctrl
+                };
+                wrapper.appendChild(labelSpan);
+                wrapper.appendChild(inputElem);
+                controlsDiv.appendChild(wrapper);
+            } else {
+                wrapper.appendChild(labelSpan);
+                controlsDiv.appendChild(wrapper);
+            }
+        });
+        // reset button
+        const resetBtn = document.createElement("button");
+        resetBtn.innerText = "⟳ Reset all styles for this topic";
+        resetBtn.className = "reset-btn";
+        resetBtn.style.marginTop = "12px";
+        resetBtn.addEventListener("click", () => {
+            resetTopicControls(topic);
+            applyTopicStyles(topic.id);
+        });
+        controlsDiv.appendChild(resetBtn);
+        container.appendChild(controlsDiv);
+        styleEditorContainer.innerHTML = "";
+        styleEditorContainer.appendChild(container);
+        return controlState;
+    }
+
+    function resetTopicControls(topic) {
+        if(!topic.controls) return;
+        topic.controls.forEach(ctrl => {
+            const inputWrapper = document.querySelector(`[data-prop="${ctrl.prop}"]`);
+            // simpler: we can reconstruct fresh by rebuilding controls using default values
+        });
+        // rebuild controls with default values
+        const newState = {};
+        topic.controls.forEach(ctrl => {
+            newState[ctrl.prop] = ctrl.defaultVal;
+        });
+        // store temporarily
+        window._tempControlValues = newState;
+        // rebuild UI using default
+        buildControls(topic, newState);
+    }
+
+    function getCurrentControlValues(topic) {
+        if(!topic.controls) return {};
+        const values = {};
+        const editorDiv = styleEditorContainer.querySelector(".css-control");
+        if(!editorDiv) return {};
+        topic.controls.forEach(ctrl => {
+            const inputElem = editorDiv.querySelector(`input[type="${ctrl.type === 'select' ? 'select' : ctrl.type}"], select`);
+            // find better: use attribute selectors? easier: we find by parent label but we'll use a robust method: search for any input/select that relates
+            const allInputs = editorDiv.querySelectorAll("input, select");
+            for(let inp of allInputs) {
+                const parentLabel = inp.previousElementSibling;
+                if(parentLabel && parentLabel.innerText.includes(ctrl.label)) {
+                    if(ctrl.type === "checkbox") {
+                        values[ctrl.prop] = inp.checked;
+                    } else {
+                        values[ctrl.prop] = inp.value;
+                    }
+                    break;
+                }
+                else if(inp.type === "color" && ctrl.type === "color") {
+                    if(inp.previousElementSibling?.innerText.includes(ctrl.label)) {
+                        values[ctrl.prop] = inp.value;
+                        break;
+                    }
+                }
+                else if(ctrl.type === "text" && inp.type === "text") {
+                    if(inp.previousElementSibling?.innerText.includes(ctrl.label)) {
+                        values[ctrl.prop] = inp.value;
+                        break;
+                    }
+                }
+            }
+        });
+        return values;
+    }
+
+    function applyTopicStyles(topicId) {
+        const topic = topics.find(t => t.id === topicId);
+        if(!topic) return;
+        const values = getCurrentControlValues(topic);
+        // get dynamic element(s) inside preview
+        const previewContainer = document.getElementById("livePreview");
+        let targetElement = null;
+        // find main target element ID (common IDs)
+        if(topicId === "colors") targetElement = document.getElementById("dynamicDemoElem");
+        else if(topicId === "flexbox") targetElement = document.getElementById("flexContainer");
+        else if(topicId === "grid") targetElement = document.getElementById("gridContainer");
+        else if(topicId === "spacing") targetElement = document.getElementById("spacingDemoBox");
+        if(targetElement && topic.customStyleFn) {
+            topic.customStyleFn(values, targetElement);
+        } else if(targetElement) {
+            // fallback: apply direct css props from controls
+            const controls = topic.controls;
+            controls.forEach(ctrl => {
+                if(ctrl.cssProp && values[ctrl.prop] !== undefined && !ctrl.custom) {
+                    let val = values[ctrl.prop];
+                    if(ctrl.unit && ctrl.type === "range") val = val + ctrl.unit;
+                    targetElement.style[ctrl.cssProp] = val;
+                }
+            });
+        }
+    }
+
+    function loadTopic(topicId) {
+        const topic = topics.find(t => t.id === topicId);
+        if(!topic) return;
+        explanationTitle.innerText = `${topic.icon} ${topic.name}`;
+        topicDescDiv.innerHTML = `<p>${topic.description}</p>`;
+        codeBlockSpan.innerHTML = `<pre style="margin:0; font-family: monospace;">${escapeHtml(topic.codeExample)}</pre>`;
+        // load demo HTML
+        let demoHtml = topic.defaultDemoHTML;
+        if(topic.resetDemoHTML) demoHtml = topic.resetDemoHTML;
+        livePreviewDiv.innerHTML = demoHtml;
+        // rebuild controls
+        buildControls(topic, {});
+        // apply default styles once after render
+        setTimeout(() => {
+            // manually call apply with default values (fresh)
+            const defaultVals = {};
+            if(topic.controls) {
+                topic.controls.forEach(ctrl => { defaultVals[ctrl.prop] = ctrl.defaultVal; });
+                // set the controls values inside DOM again 
+                const editorDiv = styleEditorContainer.querySelector(".css-control");
+                if(editorDiv) {
+                    topic.controls.forEach(ctrl => {
+                        const inputElem = editorDiv.querySelector(`input[type="${ctrl.type === 'select' ? 'text' : ctrl.type}"], select`);
+                        // smarter search:
+                        const all = editorDiv.querySelectorAll("input, select");
+                        for(let inp of all) {
+                            const lbl = inp.previousElementSibling;
+                            if(lbl && lbl.innerText.includes(ctrl.label)) {
+                                if(ctrl.type === "checkbox") inp.checked = ctrl.defaultVal;
+                                else inp.value = ctrl.defaultVal;
+                                break;
+                            }
+                        }
+                    });
+                }
+            }
+            applyTopicStyles(topicId);
+        }, 20);
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // init
+    renderTopics();
+    loadTopic(currentTopicId);
+</script>
+</body>
+    <p style="margin-top:20px;"><a class="btn" href="lerncode.html">← Back</a></p>
+</html>
+</html>
